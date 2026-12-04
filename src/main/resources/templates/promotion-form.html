@@ -65,8 +65,9 @@
             background-color: #e9ecef;
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body th:with="detailPath=${baseUrl == '/dashboard/it-system-engineer' ? '/promotions/' : '/promotion/'}">
+<body th:with="detailPath=${baseUrl == '/dashboard/it-system-engineer' ? '/promotions/' : '/promotion/'}" class="sl-shell sl-staff">
 <div class="header">
     <div class="container">
         <div class="row align-items-center">

@@ -10,8 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/booking-confirmation.css}" href="/css/booking-confirmation.css">
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body class="booking-confirmation-page" th:classappend="${submissionAnimation == true and booking != null} ? 'submission-animation' : ''">
+<body class="sl-shell sl-booking booking-confirmation-page" th:classappend="${submissionAnimation == true and booking != null} ? 'submission-animation' : ''">
 <nav class="navbar navbar-dark navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
