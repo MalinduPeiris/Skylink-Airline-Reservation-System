@@ -311,3 +311,37 @@ body.booking-page {
 @media (prefers-reduced-motion: reduce) {
     .booking-page *, .booking-page *::before, .booking-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* The illustrative cabin is rendered only in the disposable showcase profile. */
+.booking-page .seat-demo { margin:30px 0 24px; padding:24px; border:1px solid #d8e1e9; border-radius:18px; background:linear-gradient(135deg,#f8fafc,#eef3f7); }
+.booking-page .seat-demo-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.booking-page .seat-demo-eyebrow { color:#9a7332; font-size:11px; font-weight:800; letter-spacing:.16em; }
+.booking-page .seat-demo h6 { margin:4px 0 0; color:#10253f; font-size:20px; font-weight:800; }
+.booking-page .seat-demo-aircraft { color:#536a80; font-size:12px; }
+.booking-page .seat-demo-disclaimer { max-width:720px; margin:13px 0 20px; color:#52687b; font-size:12px; line-height:1.55; }
+.booking-page .seat-demo-layout { display:grid; grid-template-columns:minmax(235px,1fr) minmax(190px,.8fr); gap:22px; align-items:start; }
+.booking-page .seat-demo-cabin { padding:18px 15px 20px; border:1px solid #cdd9e3; border-radius:88px 88px 22px 22px; background:linear-gradient(180deg,#f7f9fb,#e7edf3); }
+.booking-page .seat-demo-nose { margin:0 auto 18px; text-align:center; color:#66819a; font-size:10px; font-weight:800; letter-spacing:.2em; }
+.booking-page .seat-demo-grid { display:grid; gap:7px; }
+.booking-page .seat-demo-row { display:grid; grid-template-columns:20px repeat(2,minmax(35px,1fr)) 20px repeat(2,minmax(35px,1fr)); align-items:center; gap:5px; }
+.booking-page .seat-demo-row-number { color:#8295a5; font-size:11px; text-align:center; }
+.booking-page .seat-demo-aisle { height:1px; background:#a9bdcc; }
+.booking-page .seat-demo-seat { min-height:38px; border:1px solid #b9cbd8; border-radius:9px 9px 5px 5px; background:#fff; color:#10253f; font-size:12px; font-weight:800; transition:transform .18s,background .18s,box-shadow .18s; }
+.booking-page .seat-demo-seat:not(:disabled):hover { transform:translateY(-2px); border-color:#b78a44; box-shadow:0 5px 12px rgba(16,37,63,.13); }
+.booking-page .seat-demo-seat.is-selected { background:#d9b66f; border-color:#ad7f38; color:#10253f; }
+.booking-page .seat-demo-seat.is-occupied { background:#c6ced5; border-color:#b6c0ca; color:#637383; cursor:not-allowed; }
+.booking-page .seat-demo-seat:disabled.is-selected { background:#d9b66f; color:#10253f; opacity:.82; }
+.booking-page .seat-demo-seat:focus-visible,.booking-page .seat-demo-traveler:focus-visible { outline:3px solid #ae7e30; outline-offset:3px; }
+.booking-page .seat-demo-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 14px; margin-top:18px; color:#52687b; font-size:10px; }
+.booking-page .seat-demo-legend span { display:inline-flex; align-items:center; gap:5px; }
+.booking-page .seat-key { display:inline-block; width:12px; height:12px; border:1px solid #b9cbd8; border-radius:3px; background:#fff; }
+.booking-page .seat-key.selected { background:#d9b66f; border-color:#ad7f38; }
+.booking-page .seat-key.occupied { background:#c6ced5; }
+.booking-page .seat-demo-side { padding:19px; border:1px solid #d8e1e9; border-radius:14px; background:#fff; }
+.booking-page .seat-demo-side h6 { margin:0 0 14px; font-size:15px; }
+.booking-page .seat-demo-travelers { display:grid; gap:8px; }
+.booking-page .seat-demo-traveler { width:100%; min-height:42px; padding:9px 12px; border:1px solid #d1dee8; border-radius:9px; background:#f7f9fc; color:#203d59; text-align:left; font-size:12px; font-weight:700; }
+.booking-page .seat-demo-traveler.is-active { border-color:#c6994e; background:#fff5de; }
+.booking-page .seat-demo-summary { margin:16px 0 0; color:#52687b; font-size:11px; line-height:1.55; }
+@media(max-width:720px) { .booking-page .seat-demo-layout { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:420px) { .booking-page .seat-demo { padding:15px; } .booking-page .seat-demo-cabin { padding-inline:10px; } .booking-page .seat-demo-row { grid-template-columns:16px repeat(2,minmax(30px,1fr)) 13px repeat(2,minmax(30px,1fr)); gap:4px; } }

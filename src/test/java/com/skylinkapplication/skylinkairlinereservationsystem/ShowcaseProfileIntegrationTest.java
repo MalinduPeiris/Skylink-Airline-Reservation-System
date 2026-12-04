@@ -17,6 +17,7 @@ import java.util.Date;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -50,8 +51,17 @@ class ShowcaseProfileIntegrationTest {
         mvc.perform(get("/deals"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-nav")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-footer")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-footer")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-deals-grid")));
         mvc.perform(get("/media/skylink-hero.mp4")).andExpect(status().isOk()).andExpect(content().contentType("video/mp4"));
         mvc.perform(get("/api/booking/page").param("flightId", "9101")).andExpect(status().is3xxRedirection());
+    }
+
+    @Test
+    void seatPreviewIsClearlyMarkedAsIllustrativeInDisposableShowcase() throws Exception {
+        mvc.perform(get("/api/booking/page").param("flightId", "9101").with(user("showcase.traveler")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Interactive H2 preview only")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("not saved, held, or reserved")));
     }
 }

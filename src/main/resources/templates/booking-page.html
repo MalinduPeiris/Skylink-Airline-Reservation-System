@@ -137,6 +137,17 @@
                                 </select>
                             </div>
                         </div>
+                        <section class="seat-demo" id="seatDemo" th:if="${showcaseSeatDemo}" aria-labelledby="seatDemoTitle">
+                            <div class="seat-demo-head">
+                                <div><span class="seat-demo-eyebrow">SHOWCASE CABIN</span><h6 id="seatDemoTitle">Explore your seat</h6></div>
+                                <span class="seat-demo-aircraft" th:text="${flight.aircraftType != null ? flight.aircraftType : 'SkyLink cabin'}">SkyLink cabin</span>
+                            </div>
+                            <p class="seat-demo-disclaimer">Interactive H2 preview only. Seat numbers are illustrative and are not saved, held, or reserved. Your seat preference and price above remain the booking selection.</p>
+                            <div class="seat-demo-layout">
+                                <div class="seat-demo-cabin"><div class="seat-demo-nose" aria-hidden="true">✈ FRONT</div><div id="seatDemoGrid" class="seat-demo-grid" role="group" aria-label="Illustrative cabin seat map"></div><div class="seat-demo-legend"><span><i class="seat-key available"></i>Available</span><span><i class="seat-key selected"></i>Selected preview</span><span><i class="seat-key occupied"></i>Unavailable preview</span></div></div>
+                                <div class="seat-demo-side"><h6>Traveler assignments</h6><div id="seatDemoTravelers" class="seat-demo-travelers" role="group" aria-label="Select traveler for seat preview"></div><p id="seatDemoSummary" class="seat-demo-summary" aria-live="polite">Choose a traveler, then a seat to preview.</p></div>
+                            </div>
+                        </section>
                         <!-- Extras summary inline -->
                         <div class="extras-summary" id="extrasSummaryBlock">
                             <div class="extras-row"><span>Baggage (per passenger)</span><span id="esBaggage">Rs.0</span></div>
@@ -242,6 +253,9 @@
     let promoRequestVersion = 0;
     let currentStep = 1;
     const passengerValues = new Map();
+    const seatDemoAssignments = new Map();
+    const seatDemoUnavailable = new Set(['1C', '2B', '3D', '5A']);
+    let activeSeatDemoPassenger = 0;
 
     function fmt(n) { return 'Rs.' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 
@@ -322,6 +336,62 @@
         });
         renderSummary();
         updateExtrasTotal();
+        renderSeatDemo();
+    }
+
+    function renderSeatDemo() {
+        const demo = document.getElementById('seatDemo');
+        if (!demo) return;
+        for (const index of seatDemoAssignments.keys()) if (index >= passengerCount) seatDemoAssignments.delete(index);
+        activeSeatDemoPassenger = Math.min(activeSeatDemoPassenger, passengerCount - 1);
+        const travelers = document.getElementById('seatDemoTravelers');
+        const grid = document.getElementById('seatDemoGrid');
+        travelers.replaceChildren();
+        grid.replaceChildren();
+        for (let index = 0; index < passengerCount; index++) {
+            const traveler = document.createElement('button');
+            traveler.type = 'button';
+            traveler.className = 'seat-demo-traveler' + (index === activeSeatDemoPassenger ? ' is-active' : '');
+            traveler.setAttribute('aria-pressed', String(index === activeSeatDemoPassenger));
+            traveler.textContent = `Passenger ${index + 1} · ${seatDemoAssignments.get(index) || 'Choose seat'}`;
+            traveler.addEventListener('click', () => { activeSeatDemoPassenger = index; renderSeatDemo(); });
+            travelers.appendChild(traveler);
+        }
+        for (let row = 1; row <= 6; row++) {
+            const rowEl = document.createElement('div');
+            rowEl.className = 'seat-demo-row';
+            const rowNumber = document.createElement('span');
+            rowNumber.className = 'seat-demo-row-number';
+            rowNumber.textContent = String(row);
+            rowEl.appendChild(rowNumber);
+            for (const letter of ['A', 'B', 'C', 'D']) {
+                if (letter === 'C') {
+                    const aisle = document.createElement('span');
+                    aisle.className = 'seat-demo-aisle';
+                    aisle.setAttribute('aria-hidden', 'true');
+                    rowEl.appendChild(aisle);
+                }
+                const seat = `${row}${letter}`;
+                const owner = [...seatDemoAssignments].find(([, value]) => value === seat)?.[0];
+                const occupied = seatDemoUnavailable.has(seat);
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'seat-demo-seat' + (occupied ? ' is-occupied' : owner !== undefined ? ' is-selected' : '');
+                button.textContent = letter;
+                button.setAttribute('aria-label', `Seat ${seat}: ${occupied ? 'unavailable in preview' : owner !== undefined ? `selected for passenger ${owner + 1}` : 'available to preview'}`);
+                button.setAttribute('aria-pressed', String(owner === activeSeatDemoPassenger));
+                button.disabled = occupied || (owner !== undefined && owner !== activeSeatDemoPassenger);
+                button.addEventListener('click', () => {
+                    if (seatDemoAssignments.get(activeSeatDemoPassenger) === seat) seatDemoAssignments.delete(activeSeatDemoPassenger);
+                    else seatDemoAssignments.set(activeSeatDemoPassenger, seat);
+                    renderSeatDemo();
+                    document.getElementById('seatDemoGrid').querySelector(`[aria-label^="Seat ${seat}:"]`)?.focus();
+                });
+                rowEl.appendChild(button);
+            }
+            grid.appendChild(rowEl);
+        }
+        document.getElementById('seatDemoSummary').textContent = [...Array(passengerCount)].map((_, index) => `Passenger ${index + 1}: ${seatDemoAssignments.get(index) || 'no seat preview selected'}`).join(' · ') + '. No seat is reserved.';
     }
 
     function updateExtrasTotal() {
@@ -529,6 +599,7 @@
             const select = document.getElementById(id);
             reviewRow(extrasSection, label, select.selectedOptions[0].textContent);
         }
+        if (document.getElementById('seatDemo')) reviewRow(extrasSection, 'Illustrative seat preview (not reserved)', [...Array(passengerCount)].map((_, index) => `Passenger ${index + 1}: ${seatDemoAssignments.get(index) || 'none'}`).join(' · '));
 
         const priceSection = reviewSection(container, 'Price Summary');
         const base = flightData.price * passengerCount;
