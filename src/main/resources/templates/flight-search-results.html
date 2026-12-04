@@ -225,7 +225,7 @@
     <h1><i class="fas fa-search me-3"></i>Flight Search Results</h1>
     <div class="result-count">
       <i class="fas fa-plane-departure me-2"></i>
-      <strong th:text="${resultCount != null ? resultCount : 0}">0</strong> flights found
+      <strong th:text="${resultCount != null ? resultCount : 0}">0</strong> <span th:text="${resultCount == 1 ? 'flight' : 'flights'}">flights</span> found
     </div>
   </div>
 </div>
@@ -343,7 +343,7 @@
 
       <div class="pricing-section">
         <div class="price-tag">
-          Rs.<span th:text="${#numbers.formatDecimal(flight.price, 1, 0)}">150000</span>
+          Rs. <span th:text="${#numbers.formatDecimal(flight.price, 1, 'COMMA', 0, 'POINT')}">150,000</span>
           <small style="font-size: 14px; color: #999; font-weight: normal;">per person</small>
         </div>
         <a class="btn btn-book-flight" th:href="@{/api/booking/page(flightId=${flight.id}, passengers=${searchPassengers != null ? searchPassengers : 1}, destination=${flight.destination})}">

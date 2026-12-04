@@ -263,6 +263,9 @@ body.sl-public .sl-destination-card {
   text-decoration: none; box-shadow: var(--sl-shadow);
 }
 body.sl-public .sl-destination-card:hover { color: #fff; transform: translateY(-3px); box-shadow: var(--sl-shadow-hover); }
+body.sl-public .sl-destination-colombo { background: linear-gradient(180deg,rgba(5,23,48,.12),rgba(5,23,48,.86)),url('/images/showcase/colombo.jpg') center/cover; }
+body.sl-public .sl-destination-singapore { background: linear-gradient(180deg,rgba(5,23,48,.12),rgba(5,23,48,.86)),url('/images/showcase/singapore.jpg') center/cover; }
+body.sl-public .sl-destination-dubai { background: linear-gradient(180deg,rgba(5,23,48,.12),rgba(5,23,48,.86)),url('/images/showcase/dubai.jpg') center/cover; }
 body.sl-public .sl-destination-icon { color: var(--sl-gold); font-size: 1.25rem; }
 body.sl-public .sl-destination-name { font-size: 1.3rem; line-height: 1.25; font-weight: 750; overflow-wrap: anywhere; }
 body.sl-public .sl-destination-action { margin-top: auto; font-size: .86rem; color: #f6d590; }

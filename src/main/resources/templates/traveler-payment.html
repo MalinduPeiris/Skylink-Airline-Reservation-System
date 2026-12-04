@@ -110,7 +110,7 @@
                                 </div>
                                 <div class="d-grid mt-4">
                                     <button type="submit" class="btn payment-submit btn-lg">
-                                        <i class="fas fa-credit-card me-2"></i>Submit card payment · Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span>
+                                        <i class="fas fa-credit-card me-2"></i>Submit card payment · Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0.00</span>
                                     </button>
                                 </div>
                             </form>
@@ -140,7 +140,7 @@
                                 </div>
                                 <div class="d-grid mt-4">
                                     <button type="submit" class="btn payment-submit btn-lg">
-                                        <i class="fas fa-mobile-screen-button me-2"></i>Submit eZ Cash payment · Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span>
+                                        <i class="fas fa-mobile-screen-button me-2"></i>Submit eZ Cash payment · Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0.00</span>
                                     </button>
                                 </div>
                             </form>
@@ -162,12 +162,12 @@
                     <div class="summary-row"><span>Booking reference</span><strong>BK-<span th:text="${bookingId}">123456</span></strong></div>
                     <div class="summary-row"><span>Flight</span><strong th:text="${booking?.flight?.flightNumber}">FL123</strong></div>
                     <div class="summary-row"><span>Passengers</span><strong th:text="${booking?.passengers}">1</strong></div>
-                    <div class="summary-row"><span>Booking subtotal</span><strong>Rs.<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">299.99</span></strong></div>
+                    <div class="summary-row"><span>Booking subtotal</span><strong>Rs. <span th:text="${#numbers.formatDecimal(subtotal, 1, 'COMMA', 2, 'POINT')}">299.99</span></strong></div>
                     <div th:if="${booking?.bookingExtras != null && booking?.bookingExtras > 0}" class="summary-row included">
-                        <span>Extras included in subtotal</span><strong>Rs.<span th:text="${#numbers.formatDecimal(booking.bookingExtras, 1, 2)}">0.00</span></strong>
+                        <span>Extras included in subtotal</span><strong>Rs. <span th:text="${#numbers.formatDecimal(booking.bookingExtras, 1, 'COMMA', 2, 'POINT')}">0.00</span></strong>
                     </div>
-                    <div class="summary-row"><span>Payment fee</span><strong>Rs.<span th:text="${#numbers.formatDecimal(taxes, 1, 2)}">45.00</span></strong></div>
-                    <div class="summary-total"><span>Total to submit</span><strong>Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">344.99</span></strong></div>
+                    <div class="summary-row"><span>Payment fee</span><strong>Rs. <span th:text="${#numbers.formatDecimal(taxes, 1, 'COMMA', 2, 'POINT')}">45.00</span></strong></div>
+                    <div class="summary-total"><span>Total to submit</span><strong>Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">344.99</span></strong></div>
                     <p class="summary-note"><i class="fas fa-circle-info me-1"></i>Submitting this amount creates a pending payment for finance review.</p>
                 </div>
             </div>

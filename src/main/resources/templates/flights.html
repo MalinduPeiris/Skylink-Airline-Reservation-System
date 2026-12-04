@@ -242,7 +242,7 @@
     <!-- RESULTS META -->
     <div class="results-meta" th:if="${allFlights != null and !#lists.isEmpty(allFlights)}">
         <div class="results-count">
-            Showing <strong th:text="${#lists.size(allFlights)}">0</strong> available flights
+            Showing <strong th:text="${#lists.size(allFlights)}">0</strong> available <span th:text="${#lists.size(allFlights) == 1 ? 'flight' : 'flights'}">flights</span>
         </div>
         <div class="sort-group">
             <label for="sortSelect">Sort by:</label>
@@ -312,7 +312,7 @@
                 <!-- Price & Book -->
                 <div class="flight-price-col">
                     <div>
-                        <div class="fl-price">Rs.<span th:text="${#numbers.formatDecimal(flight.price,1,0)}">0</span></div>
+                        <div class="fl-price">Rs. <span th:text="${#numbers.formatDecimal(flight.price,1,'COMMA',0,'POINT')}">0</span></div>
                         <div class="fl-price-sub">per person</div>
                     </div>
                     <a class="btn-book-now" th:href="@{/api/booking/page(flightId=${flight.id}, passengers=1)}">
