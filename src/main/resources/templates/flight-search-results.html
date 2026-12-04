@@ -237,8 +237,8 @@
     <form th:action="@{/api/flight/search}" method="get">
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">From</label>
-          <select name="origin" class="form-select" th:value="${searchOrigin}">
+          <label class="form-label" for="results-origin">From</label>
+          <select id="results-origin" name="origin" class="form-select" th:value="${searchOrigin}">
             <option value="">All Origins</option>
             <option th:each="origin : ${origins}"
                     th:value="${origin}"
@@ -247,8 +247,8 @@
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label">To</label>
-          <select name="destination" class="form-select" th:value="${searchDestination}">
+          <label class="form-label" for="results-destination">To</label>
+          <select id="results-destination" name="destination" class="form-select" th:value="${searchDestination}">
             <option value="">All Destinations</option>
             <option th:each="destination : ${destinations}"
                     th:value="${destination}"
@@ -257,13 +257,13 @@
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label">Departure</label>
-          <input type="date" name="departureDate" class="form-control"
+          <label class="form-label" for="results-date">Departure</label>
+          <input id="results-date" type="date" name="departureDate" class="form-control"
                  th:value="${searchDepartureDate != null ? #dates.format(searchDepartureDate, 'yyyy-MM-dd') : ''}">
         </div>
         <div class="col-md-2">
-          <label class="form-label">Class</label>
-          <select name="cabinClass" class="form-select" th:value="${searchCabinClass}">
+          <label class="form-label" for="results-class">Class</label>
+          <select id="results-class" name="cabinClass" class="form-select" th:value="${searchCabinClass}">
             <option value="">Any Class</option>
             <option value="ECONOMY" th:selected="${searchCabinClass == 'ECONOMY'}">Economy</option>
             <option value="BUSINESS" th:selected="${searchCabinClass == 'BUSINESS'}">Business</option>
@@ -271,8 +271,8 @@
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label">Passengers</label>
-          <select name="passengers" class="form-select" th:value="${searchPassengers}">
+          <label class="form-label" for="results-passengers">Passengers</label>
+          <select id="results-passengers" name="passengers" class="form-select" th:value="${searchPassengers}">
             <option value="1" th:selected="${searchPassengers == 1}">1</option>
             <option value="2" th:selected="${searchPassengers == 2}">2</option>
             <option value="3" th:selected="${searchPassengers == 3}">3</option>

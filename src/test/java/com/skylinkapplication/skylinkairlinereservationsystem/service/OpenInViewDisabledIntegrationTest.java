@@ -30,6 +30,8 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -107,6 +109,22 @@ class OpenInViewDisabledIntegrationTest {
         passenger.setDateOfBirth(new Date(0));
         passenger.setCountry("Sri Lanka");
         passengerRepository.save(passenger);
+    }
+
+    @Test
+    void publicDiscoveryPagesRenderCatalogDataWithoutInventedOffers() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("index"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("OSIV-101")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Colombo")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("SUMMER30"))));
+
+        mockMvc.perform(get("/api/flight/all"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("flights"))
+                .andExpect(model().attributeExists("origins", "destinations"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Singapore")));
     }
 
     @Test

@@ -220,26 +220,26 @@
         <form th:action="@{/api/flight/search}" method="get">
             <div class="search-grid">
                 <div>
-                    <label class="form-lbl">From</label>
-                    <select name="origin" class="form-ctrl">
+                    <label class="form-lbl" for="home-origin">From</label>
+                    <select id="home-origin" name="origin" class="form-ctrl">
                         <option value="">Select origin</option>
                         <option th:each="origin : ${origins}" th:value="${origin}" th:text="${origin}">City</option>
                     </select>
                 </div>
                 <div>
-                    <label class="form-lbl">To</label>
-                    <select name="destination" class="form-ctrl">
+                    <label class="form-lbl" for="home-destination">To</label>
+                    <select id="home-destination" name="destination" class="form-ctrl">
                         <option value="">Select destination</option>
                         <option th:each="destination : ${destinations}" th:value="${destination}" th:text="${destination}">City</option>
                     </select>
                 </div>
                 <div>
-                    <label class="form-lbl">Departure Date</label>
-                    <input type="date" name="departureDate" class="form-ctrl">
+                    <label class="form-lbl" for="home-date">Departure Date</label>
+                    <input id="home-date" type="date" name="departureDate" class="form-ctrl">
                 </div>
                 <div>
-                    <label class="form-lbl">Passengers</label>
-                    <select name="passengers" class="form-ctrl">
+                    <label class="form-lbl" for="home-passengers">Passengers</label>
+                    <select id="home-passengers" name="passengers" class="form-ctrl">
                         <option value="1">1 Passenger</option>
                         <option value="2">2 Passengers</option>
                         <option value="3">3 Passengers</option>
@@ -248,8 +248,8 @@
                     </select>
                 </div>
                 <div>
-                    <label class="form-lbl">Cabin Class</label>
-                    <select name="cabinClass" class="form-ctrl">
+                    <label class="form-lbl" for="home-class">Cabin Class</label>
+                    <select id="home-class" name="cabinClass" class="form-ctrl">
                         <option value="">Any Class</option>
                         <option value="ECONOMY">Economy</option>
                         <option value="BUSINESS">Business</option>
@@ -262,72 +262,21 @@
     </div>
 </div>
 
-<!-- EXPLORE DESTINATIONS -->
-<section class="dest-section" style="padding-top:20px;">
+<!-- DESTINATIONS FROM THE CURRENT FLIGHT CATALOG -->
+<section class="dest-section sl-home-section">
     <div class="section-wrap">
         <div class="section-header">
-            <div>
-                <div class="section-title">Explore Destinations</div>
-                <div class="section-subtitle">Handpicked routes to the world's most beautiful places</div>
-            </div>
-            <a href="/api/flight/all" class="see-all">View all flights <i class="fas fa-arrow-right"></i></a>
+            <div><h2 class="section-title">Where will you go next?</h2><p class="section-subtitle">Explore destinations served by current Skylink flights.</p></div>
+            <a th:href="@{/api/flight/all}" class="see-all">Explore all flights <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div style="position:relative;">
-            <button class="carousel-arrow left" onclick="moveDest(-1)"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-arrow right" onclick="moveDest(1)"><i class="fas fa-chevron-right"></i></button>
-            <div style="overflow:hidden;">
-                <div class="dest-track" id="destTrack">
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=Maldives'">
-                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=600&q=80" alt="Maldives">
-                        <div class="dest-overlay">
-                            <div class="dest-city">Maldives</div>
-                            <div class="dest-country">Indian Ocean</div>
-                            <a href="/api/flight/search?destination=Maldives" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=New+York'">
-                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80" alt="New York">
-                        <div class="dest-overlay">
-                            <div class="dest-city">New York</div>
-                            <div class="dest-country">United States</div>
-                            <a href="/api/flight/search?destination=New+York" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=Rome'">
-                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80" alt="Rome">
-                        <div class="dest-overlay">
-                            <div class="dest-city">Rome</div>
-                            <div class="dest-country">Italy</div>
-                            <a href="/api/flight/search?destination=Rome" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=Switzerland'">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Swiss Alps">
-                        <div class="dest-overlay">
-                            <div class="dest-city">Swiss Alps</div>
-                            <div class="dest-country">Switzerland</div>
-                            <a href="/api/flight/search?destination=Switzerland" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=Kenya'">
-                        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80" alt="African Safari">
-                        <div class="dest-overlay">
-                            <div class="dest-city">African Safari</div>
-                            <div class="dest-country">Kenya</div>
-                            <a href="/api/flight/search?destination=Kenya" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                    <div class="dest-card" onclick="window.location.href='/api/flight/search?destination=Tokyo'">
-                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" alt="Tokyo">
-                        <div class="dest-overlay">
-                            <div class="dest-city">Tokyo</div>
-                            <div class="dest-country">Japan</div>
-                            <a href="/api/flight/search?destination=Tokyo" class="dest-btn" onclick="event.stopPropagation()">Explore Flights</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="sl-destination-grid" th:if="${destinations != null and !#lists.isEmpty(destinations)}">
+            <a class="sl-destination-card" th:each="destination : ${destinations}" th:href="@{/api/flight/search(destination=${destination})}">
+                <span class="sl-destination-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
+                <span class="sl-destination-name" th:text="${destination}">Destination</span>
+                <span class="sl-destination-action">View flights <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
         </div>
+        <div class="sl-empty-state" th:if="${destinations == null or #lists.isEmpty(destinations)}">Destinations will appear here when flights are available.</div>
     </div>
 </section>
 
@@ -345,11 +294,11 @@
                     <span th:if="${statHappyTravellers >= 1000 and statHappyTravellers < 1000000}" th:text="${#numbers.formatDecimal(statHappyTravellers / 1000.0, 1, 1) + 'K'}">0</span>
                     <span th:if="${statHappyTravellers < 1000}" th:text="${statHappyTravellers}">0</span>
                 </div>
-                <div class="stat-label">Happy Travellers</div>
+                <div class="stat-label">Confirmed passengers</div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-num"><span th:text="${statOnTime}">0</span><span>%</span></div>
-                <div class="stat-label">On-time Performance</div>
+                <div class="stat-label">Booking confirmation rate</div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-num"><span th:text="${statUsers}">0</span></div>
@@ -359,215 +308,56 @@
     </div>
 </div>
 
-<!-- FEATURED FLIGHTS -->
-<section class="flights-section">
+<!-- FEATURED FLIGHTS FROM THE CURRENT CATALOG -->
+<section class="flights-section sl-home-section">
     <div class="section-wrap">
         <div class="section-header">
-            <div>
-                <div class="section-title">Featured Flights</div>
-                <div class="section-subtitle">Curated routes with the best value fares</div>
-            </div>
-            <a href="/api/flight/all" class="see-all">All flights <i class="fas fa-arrow-right"></i></a>
+            <div><h2 class="section-title">Featured flights</h2><p class="section-subtitle">Current fares and available seats from the flight catalog.</p></div>
+            <a th:href="@{/api/flight/all}" class="see-all">All flights <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div style="position:relative;">
-            <button class="carousel-arrow left" onclick="moveFlights(-1)"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-arrow right" onclick="moveFlights(1)"><i class="fas fa-chevron-right"></i></button>
-            <div style="overflow:hidden;">
-                <div class="flights-track" id="flightsTrack">
-                    <div class="flight-card">
-                        <div class="flight-card-head"><span class="flight-route-label">NYC → LHR</span><span class="flight-class-badge">Economy</span></div>
-                        <div class="flight-card-body">
-                            <div class="route-display">
-                                <div class="route-end"><div class="route-time">14:30</div><div class="route-code">JFK</div></div>
-                                <div class="route-line"><div class="route-line-bar"></div><div class="route-duration">7h 15m</div></div>
-                                <div class="route-end"><div class="route-time">02:45</div><div class="route-code">LHR</div></div>
-                            </div>
-                            <div class="flight-meta">
-                                <div class="flight-meta-item"><div class="meta-label">Flight No.</div><div class="meta-val">SL101</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Aircraft</div><div class="meta-val">Boeing 787</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Seats Left</div><div class="meta-val" style="color:#e8a820;">25 available</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Status</div><div class="meta-val" style="color:#16a34a;">On Schedule</div></div>
-                            </div>
-                        </div>
-                        <div class="flight-card-foot">
-                            <div class="flight-price">Rs.150,000 <small>/person</small></div>
-                            <a href="/api/flight/all" class="btn-book-flight"><i class="fas fa-ticket-alt"></i> Book Now</a>
-                        </div>
+        <div class="sl-featured-grid" th:if="${topFlights != null and !#lists.isEmpty(topFlights)}">
+            <article class="flight-card" th:each="flight : ${topFlights}">
+                <div class="flight-card-head"><span class="flight-route-label" th:text="${flight.origin + ' → ' + flight.destination}">Origin → Destination</span><span class="flight-class-badge" th:text="${flight.cabinClass}">Class</span></div>
+                <div class="flight-card-body">
+                    <div class="route-display">
+                        <div class="route-end"><div class="route-time" th:text="${#dates.format(flight.departureDate, 'HH:mm')}">00:00</div><div class="route-code" th:text="${flight.origin}">Origin</div></div>
+                        <div class="route-line"><div class="route-line-bar"></div><div class="route-duration" th:text="${#dates.format(flight.departureDate, 'dd MMM yyyy')}">Departure date</div></div>
+                        <div class="route-end"><div class="route-time" th:text="${#dates.format(flight.arrivalDate, 'HH:mm')}">00:00</div><div class="route-code" th:text="${flight.destination}">Destination</div></div>
                     </div>
-                    <div class="flight-card">
-                        <div class="flight-card-head"><span class="flight-route-label">LAX → SYD</span><span class="flight-class-badge">Business</span></div>
-                        <div class="flight-card-body">
-                            <div class="route-display">
-                                <div class="route-end"><div class="route-time">18:00</div><div class="route-code">LAX</div></div>
-                                <div class="route-line"><div class="route-line-bar"></div><div class="route-duration">16h 15m</div></div>
-                                <div class="route-end"><div class="route-time">10:15</div><div class="route-code">SYD</div></div>
-                            </div>
-                            <div class="flight-meta">
-                                <div class="flight-meta-item"><div class="meta-label">Flight No.</div><div class="meta-val">SL205</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Aircraft</div><div class="meta-val">Airbus A380</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Seats Left</div><div class="meta-val" style="color:#dc2626;">12 available</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Status</div><div class="meta-val" style="color:#16a34a;">On Schedule</div></div>
-                            </div>
-                        </div>
-                        <div class="flight-card-foot">
-                            <div class="flight-price">Rs.280,000 <small>/person</small></div>
-                            <a href="/api/flight/all" class="btn-book-flight"><i class="fas fa-ticket-alt"></i> Book Now</a>
-                        </div>
-                    </div>
-                    <div class="flight-card">
-                        <div class="flight-card-head"><span class="flight-route-label">DXB → CMB</span><span class="flight-class-badge">Economy</span></div>
-                        <div class="flight-card-body">
-                            <div class="route-display">
-                                <div class="route-end"><div class="route-time">22:30</div><div class="route-code">DXB</div></div>
-                                <div class="route-line"><div class="route-line-bar"></div><div class="route-duration">3h 50m</div></div>
-                                <div class="route-end"><div class="route-time">03:20</div><div class="route-code">CMB</div></div>
-                            </div>
-                            <div class="flight-meta">
-                                <div class="flight-meta-item"><div class="meta-label">Flight No.</div><div class="meta-val">SL312</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Aircraft</div><div class="meta-val">Boeing 777</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Seats Left</div><div class="meta-val" style="color:#16a34a;">45 available</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Status</div><div class="meta-val" style="color:#16a34a;">On Schedule</div></div>
-                            </div>
-                        </div>
-                        <div class="flight-card-foot">
-                            <div class="flight-price">Rs.95,000 <small>/person</small></div>
-                            <a href="/api/flight/all" class="btn-book-flight"><i class="fas fa-ticket-alt"></i> Book Now</a>
-                        </div>
-                    </div>
-                    <div class="flight-card">
-                        <div class="flight-card-head"><span class="flight-route-label">LHR → CDG</span><span class="flight-class-badge">First Class</span></div>
-                        <div class="flight-card-body">
-                            <div class="route-display">
-                                <div class="route-end"><div class="route-time">09:00</div><div class="route-code">LHR</div></div>
-                                <div class="route-line"><div class="route-line-bar"></div><div class="route-duration">1h 30m</div></div>
-                                <div class="route-end"><div class="route-time">11:30</div><div class="route-code">CDG</div></div>
-                            </div>
-                            <div class="flight-meta">
-                                <div class="flight-meta-item"><div class="meta-label">Flight No.</div><div class="meta-val">SL401</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Aircraft</div><div class="meta-val">Boeing 787</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Seats Left</div><div class="meta-val" style="color:#dc2626;">8 available</div></div>
-                                <div class="flight-meta-item"><div class="meta-label">Status</div><div class="meta-val" style="color:#16a34a;">On Schedule</div></div>
-                            </div>
-                        </div>
-                        <div class="flight-card-foot">
-                            <div class="flight-price">Rs.420,000 <small>/person</small></div>
-                            <a href="/api/flight/all" class="btn-book-flight"><i class="fas fa-ticket-alt"></i> Book Now</a>
-                        </div>
+                    <div class="flight-meta">
+                        <div class="flight-meta-item"><div class="meta-label">Flight</div><div class="meta-val" th:text="${flight.flightNumber}">Flight number</div></div>
+                        <div class="flight-meta-item"><div class="meta-label">Aircraft</div><div class="meta-val" th:text="${flight.aircraftType ?: 'Not specified'}">Aircraft</div></div>
+                        <div class="flight-meta-item"><div class="meta-label">Seats available</div><div class="meta-val" th:text="${flight.seatsAvailable}">0</div></div>
+                        <div class="flight-meta-item"><div class="meta-label">Status</div><div class="meta-val" th:text="${flight.status ?: 'Not specified'}">Status</div></div>
                     </div>
                 </div>
-            </div>
+                <div class="flight-card-foot"><div class="flight-price">Rs. <span th:text="${#numbers.formatDecimal(flight.price, 1, 0)}">0</span> <small>/ person</small></div><a class="btn-book-flight" th:href="@{/api/booking/page(flightId=${flight.id},passengers=1,destination=${flight.destination})}">Select flight</a></div>
+            </article>
         </div>
-        <div class="text-center mt-5">
-            <a href="/api/flight/all" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:14px 36px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:all 0.25s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,87,217,0.35)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">
-                <i class="fas fa-plane-departure"></i> Browse All Flights
-            </a>
-        </div>
+        <div class="sl-empty-state" th:if="${topFlights == null or #lists.isEmpty(topFlights)}">No flights are currently available. Browse the flight catalog for updates.</div>
     </div>
 </section>
 
-<!-- PROMO SLIDER -->
-<section class="promo-section">
+<!-- REDEEMABLE PROMOTIONS ONLY -->
+<section class="deals-section sl-home-section">
     <div class="section-wrap">
         <div class="section-header">
-            <div>
-                <div class="section-title">Latest Deals &amp; Offers</div>
-                <div class="section-subtitle">Exclusive promotions just for you</div>
-            </div>
+            <div><h2 class="section-title" style="color:white">Available offers</h2><p class="section-subtitle" style="color:rgba(255,255,255,.8)">Offers you can currently redeem at booking.</p></div>
+            <a th:href="@{/deals}" class="see-all" style="color:#f2cf89">All offers <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="promo-slider">
-            <div class="promo-track" id="promoTrack">
-                <div class="promo-slide" style="background-image:url('https://images.unsplash.com/photo-1469854523014-85cb44e25828?auto=format&fit=crop&w=1500&q=80');">
-                    <div class="promo-content">
-                        <div class="promo-label">🌞 Limited Offer</div>
-                        <div class="promo-title">Summer Getaway Sale</div>
-                        <div class="promo-desc">Up to 40% off on summer flights. Book your dream vacation now and save big!</div>
-                        <a href="/deals" class="btn-promo"><i class="fas fa-tags"></i> Explore All Deals</a>
-                    </div>
+        <div class="sl-offer-grid" th:if="${topPromotions != null and !#lists.isEmpty(topPromotions)}">
+            <article class="deal-card" th:each="promo : ${topPromotions}">
+                <div class="deal-head" th:text="${promo.targetCriteria != null and !#strings.isEmpty(promo.targetCriteria) ? promo.targetCriteria : 'Skylink offer'}">Skylink offer</div>
+                <div class="deal-body">
+                    <div class="discount-tag" th:text="${#numbers.formatDecimal(promo.discount, 1, 0) + '% off'}">Offer</div>
+                    <p>Use this code during booking</p>
+                    <div class="promo-code-box" th:text="${promo.promoCode}">Code</div>
+                    <div class="deal-validity">Valid through <span th:text="${promo.validityEndColombo}">date</span> (Sri Lanka time)</div>
+                    <a th:href="@{/api/flight/all}" class="btn-deal">Browse flights</a>
                 </div>
-                <div class="promo-slide" style="background-image:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1500&q=80');">
-                    <div class="promo-content">
-                        <div class="promo-label">✈️ Frequent Flyer</div>
-                        <div class="promo-title">Earn More, Fly More</div>
-                        <div class="promo-desc">Earn points on every booking and redeem for exclusive rewards and upgrades.</div>
-                        <a href="/api/flight/all" class="btn-promo"><i class="fas fa-plane"></i> Browse Flights</a>
-                    </div>
-                </div>
-                <div class="promo-slide" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1500&q=80');">
-                    <div class="promo-content">
-                        <div class="promo-label">👥 Group Travel</div>
-                        <div class="promo-title">Group Discounts Available</div>
-                        <div class="promo-desc">Travel together and save together. Special rates for groups of 5 or more.</div>
-                        <a href="/deals" class="btn-promo"><i class="fas fa-users"></i> View Group Offers</a>
-                    </div>
-                </div>
-            </div>
-            <div class="promo-dots">
-                <button class="promo-dot active" onclick="gotoPromo(0)"></button>
-                <button class="promo-dot" onclick="gotoPromo(1)"></button>
-                <button class="promo-dot" onclick="gotoPromo(2)"></button>
-            </div>
+            </article>
         </div>
-    </div>
-</section>
-
-<!-- DEALS -->
-<section class="deals-section">
-    <div class="section-wrap" style="position:relative;z-index:1;">
-        <div class="section-header">
-            <div>
-                <div class="section-title" style="color:white;">Promo Codes</div>
-                <div class="section-subtitle" style="color:rgba(255,255,255,0.65);">Apply at checkout for instant savings</div>
-            </div>
-            <a href="/deals" style="color:var(--gold-light);text-decoration:none;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px;">All deals <i class="fas fa-arrow-right"></i></a>
-        </div>
-        <div style="position:relative;">
-            <button class="carousel-arrow left" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.2);" onclick="moveDeals(-1)"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-arrow right" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.2);" onclick="moveDeals(1)"><i class="fas fa-chevron-right"></i></button>
-            <div style="overflow:hidden;">
-                <div class="deals-track" id="dealsTrack">
-                    <div class="deal-card">
-                        <div class="deal-head">Summer Travel</div>
-                        <div class="deal-body">
-                            <div class="discount-tag">30% OFF</div>
-                            <p style="font-size:13px;color:var(--text-light);margin-bottom:10px;">Use code at checkout</p>
-                            <div class="promo-code-box">SUMMER30</div>
-                            <div class="deal-validity"><i class="fas fa-calendar me-1"></i>Valid: Jun 01 – Aug 31</div>
-                            <a href="/api/flight/all" class="btn-deal">Book with Code</a>
-                        </div>
-                    </div>
-                    <div class="deal-card">
-                        <div class="deal-head">Frequent Flyer</div>
-                        <div class="deal-body">
-                            <div class="discount-tag">25% OFF</div>
-                            <p style="font-size:13px;color:var(--text-light);margin-bottom:10px;">Use code at checkout</p>
-                            <div class="promo-code-box">FLYBACK25</div>
-                            <div class="deal-validity"><i class="fas fa-calendar me-1"></i>Valid: Apr 15 – Oct 31</div>
-                            <a href="/api/flight/all" class="btn-deal">Book with Code</a>
-                        </div>
-                    </div>
-                    <div class="deal-card">
-                        <div class="deal-head">Group Travel</div>
-                        <div class="deal-body">
-                            <div class="discount-tag">40% OFF</div>
-                            <p style="font-size:13px;color:var(--text-light);margin-bottom:10px;">Use code at checkout</p>
-                            <div class="promo-code-box">GROUP40</div>
-                            <div class="deal-validity"><i class="fas fa-calendar me-1"></i>Valid: May 01 – Dec 31</div>
-                            <a href="/api/flight/all" class="btn-deal">Book with Code</a>
-                        </div>
-                    </div>
-                    <div class="deal-card">
-                        <div class="deal-head">Weekend Getaway</div>
-                        <div class="deal-body">
-                            <div class="discount-tag">35% OFF</div>
-                            <p style="font-size:13px;color:var(--text-light);margin-bottom:10px;">Use code at checkout</p>
-                            <div class="promo-code-box">WEEKEND35</div>
-                            <div class="deal-validity"><i class="fas fa-calendar me-1"></i>Valid: Jul 01 – Sep 30</div>
-                            <a href="/api/flight/all" class="btn-deal">Book with Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="sl-empty-state sl-empty-state-dark" th:if="${topPromotions == null or #lists.isEmpty(topPromotions)}">No offers are currently available for your account.</div>
     </div>
 </section>
 
@@ -588,81 +378,19 @@
             </ul>
         </div>
         <div>
-            <div class="footer-title">Travel Info</div>
+            <div class="footer-title">Your journey</div>
             <ul class="footer-links">
-                <li><a href="#">Baggage Policy</a></li>
-                <li><a href="#">Online Check-in</a></li>
-                <li><a href="#">Flight Status</a></li>
-                <li><a href="#">Travel Requirements</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="footer-title">Contact Us</div>
-            <ul class="footer-links">
-                <li><a href="#"><i class="fas fa-map-marker-alt me-2"></i>123 Aviation Blvd, Sky City</a></li>
-                <li><a href="tel:+18001234567"><i class="fas fa-phone me-2"></i>+1 (800) 123-4567</a></li>
-                <li><a href="mailto:support@skylink.com"><i class="fas fa-envelope me-2"></i>support@skylink.com</a></li>
+                <li><a th:href="@{/api/user/profile}">My account</a></li>
+                <li><a th:href="@{/api/user/profile}">My bookings</a></li>
+                <li><a th:href="@{/api/user/support/tickets(userId=${session.userId})}">Support tickets</a></li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <span>&copy; 2024 Skylink Airlines. All rights reserved.</span>
-        <div><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+        <span>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Skylink Airlines. All rights reserved.</span>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // DESTINATIONS CAROUSEL
-    let destIdx = 0;
-    const destTrack = document.getElementById('destTrack');
-    function getPerView(breakpoints) {
-        if(window.innerWidth > (breakpoints[0]||900)) return breakpoints[2]||4;
-        if(window.innerWidth > (breakpoints[1]||600)) return 2;
-        return 1;
-    }
-    function moveDest(dir) {
-        const cards = destTrack.querySelectorAll('.dest-card');
-        const per = getPerView([900,600,4]);
-        destIdx = Math.max(0, Math.min(cards.length - per, destIdx + dir));
-        destTrack.style.transform = `translateX(-${destIdx * (cards[0].offsetWidth + 20)}px)`;
-    }
-
-    // FLIGHTS CAROUSEL
-    let flightsIdx = 0;
-    const flightsTrack = document.getElementById('flightsTrack');
-    function moveFlights(dir) {
-        const cards = flightsTrack.querySelectorAll('.flight-card');
-        const per = getPerView([900,600,3]);
-        flightsIdx = Math.max(0, Math.min(cards.length - per, flightsIdx + dir));
-        flightsTrack.style.transform = `translateX(-${flightsIdx * (cards[0].offsetWidth + 20)}px)`;
-    }
-
-    // PROMO SLIDER
-    let promoIdx = 0;
-    const promoTrack = document.getElementById('promoTrack');
-    const promoDots = document.querySelectorAll('.promo-dot');
-    function gotoPromo(n) {
-        promoIdx = n;
-        promoTrack.style.transform = `translateX(-${n * 100}%)`;
-        promoDots.forEach((d, i) => d.classList.toggle('active', i === n));
-    }
-    setInterval(() => gotoPromo((promoIdx + 1) % 3), 5000);
-
-    // DEALS CAROUSEL
-    let dealsIdx = 0;
-    const dealsTrack = document.getElementById('dealsTrack');
-    function moveDeals(dir) {
-        const cards = dealsTrack.querySelectorAll('.deal-card');
-        const per = getPerView([900,600,4]);
-        dealsIdx = Math.max(0, Math.min(cards.length - per, dealsIdx + dir));
-        dealsTrack.style.transform = `translateX(-${dealsIdx * (cards[0].offsetWidth + 20)}px)`;
-    }
-
-    window.addEventListener('resize', () => {
-        destIdx = flightsIdx = dealsIdx = 0;
-        [destTrack, flightsTrack, dealsTrack].forEach(t => t.style.transform = 'translateX(0)');
-    });
-</script>
 </body>
 </html>

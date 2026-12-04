@@ -186,25 +186,25 @@
         <form th:action="@{/api/flight/search}" method="get" id="filterForm">
             <div class="filter-row">
                 <div class="filter-group">
-                    <label><i class="fas fa-map-marker-alt me-1"></i>From</label>
+                    <label for="filterOrigin"><i class="fas fa-map-marker-alt me-1"></i>From</label>
                     <select name="origin" id="filterOrigin">
                         <option value="">Any Origin</option>
                         <option th:each="origin : ${origins}" th:value="${origin}" th:text="${origin}">City</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label><i class="fas fa-location-dot me-1"></i>To</label>
+                    <label for="filterDest"><i class="fas fa-location-dot me-1"></i>To</label>
                     <select name="destination" id="filterDest">
                         <option value="">Any Destination</option>
                         <option th:each="dest : ${destinations}" th:value="${dest}" th:text="${dest}">City</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label><i class="fas fa-calendar me-1"></i>Date</label>
+                    <label for="filterDate"><i class="fas fa-calendar me-1"></i>Date</label>
                     <input type="date" name="departureDate" id="filterDate">
                 </div>
                 <div class="filter-group">
-                    <label><i class="fas fa-couch me-1"></i>Class</label>
+                    <label for="filterClass"><i class="fas fa-couch me-1"></i>Class</label>
                     <select name="cabinClass" id="filterClass">
                         <option value="">All Classes</option>
                         <option value="ECONOMY">Economy</option>
@@ -213,8 +213,8 @@
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label><i class="fas fa-users me-1"></i>Passengers</label>
-                    <select name="passengers">
+                    <label for="filterPassengers"><i class="fas fa-users me-1"></i>Passengers</label>
+                    <select name="passengers" id="filterPassengers">
                         <option value="1">1 Passenger</option>
                         <option value="2">2 Passengers</option>
                         <option value="3">3 Passengers</option>
@@ -245,8 +245,9 @@
             Showing <strong th:text="${#lists.size(allFlights)}">0</strong> available flights
         </div>
         <div class="sort-group">
-            <label>Sort by:</label>
+            <label for="sortSelect">Sort by:</label>
             <select id="sortSelect" onchange="sortFlights(this.value)">
+                <option value="default">Catalog order</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
                 <option value="date-asc">Departure: Earliest</option>
@@ -277,7 +278,7 @@
                             <div class="fl-line" style="position:relative;">
                                 <span class="fl-plane-icon"><i class="fas fa-plane"></i></span>
                             </div>
-                            <div class="fl-duration">Direct</div>
+                            <div class="fl-duration" th:text="${flight.flightNumber}">Flight</div>
                         </div>
                         <div class="fl-point">
                             <div class="fl-time" th:text="${#dates.format(flight.arrivalDate,'HH:mm')}">00:00</div>
@@ -332,7 +333,7 @@
 
 <!-- FOOTER STRIP -->
 <div style="background:var(--navy);color:rgba(255,255,255,0.5);text-align:center;padding:20px;font-size:13px;">
-    &copy; 2024 Skylink Airlines. All rights reserved.
+    &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Skylink Airlines. All rights reserved.
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -342,6 +343,7 @@
         document.getElementById('filterDest').value = '';
         document.getElementById('filterDate').value = '';
         document.getElementById('filterClass').value = '';
+        document.getElementById('filterPassengers').value = '1';
     }
     function sortFlights(method) {
         const list = document.getElementById('flightList');

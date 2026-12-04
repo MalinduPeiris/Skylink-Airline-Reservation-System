@@ -328,7 +328,7 @@
     <h2 class="section-title">
       <i class="fas fa-star me-2"></i>Exclusive Offers Just For You
     </h2>
-    <p class="text-center mb-5">These special offers are tailored based on your travel history</p>
+    <p class="text-center mb-5">These offers are available through your account's promotion eligibility.</p>
     <div class="promo-carousel">
       <button class="carousel-nav-btn prev" onclick="moveSpecialCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
       <button class="carousel-nav-btn next" onclick="moveSpecialCarousel(1)"><i class="fas fa-chevron-right"></i></button>
@@ -346,8 +346,8 @@
             </div>
             <div class="validity-info">
               <i class="fas fa-calendar-alt"></i>
-              Valid: <span th:text="${#dates.format(promo.validityStart, 'MMM dd')}"></span> -
-              <span th:text="${#dates.format(promo.validityEnd, 'MMM dd, yyyy')}"></span>
+              Valid: <span th:text="${promo.validityStartColombo}"></span> -
+              <span th:text="${promo.validityEndColombo}"></span> (Sri Lanka time)
             </div>
             <button class="btn btn-use-promo mt-3" onclick="window.location.href='/'">
               <i class="fas fa-plane me-2"></i>Book Now
@@ -386,8 +386,8 @@
             </div>
             <div class="validity-info">
               <i class="fas fa-calendar-alt"></i>
-              Valid: <span th:text="${#dates.format(promo.validityStart, 'MMM dd')}"></span> -
-              <span th:text="${#dates.format(promo.validityEnd, 'MMM dd, yyyy')}"></span>
+              Valid: <span th:text="${promo.validityStartColombo}"></span> -
+              <span th:text="${promo.validityEndColombo}"></span> (Sri Lanka time)
             </div>
             <button class="btn btn-use-promo mt-3" onclick="window.location.href='/'">
               <i class="fas fa-plane me-2"></i>Book Now
