@@ -20,6 +20,8 @@ import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -42,6 +44,9 @@ public class BookingController {
 
     @Autowired
     private BookingService bookingService;
+
+    @Autowired
+    private Environment environment;
 
     @Autowired
     private FlightRepository flightRepository;
@@ -220,6 +225,7 @@ public class BookingController {
             model.addAttribute("userEmail", user.getEmail());
             model.addAttribute("destinationCity", destinationCity);
             model.addAttribute("recoveryValues", recovering ? passengerRecoveryValues(bookingRequest) : Map.of());
+            model.addAttribute("showcaseSeatDemo", environment != null && environment.acceptsProfiles(Profiles.of("showcase")));
 
             logger.info("Booking page loaded for user: {} and flight: {}", username, flight.getFlightNumber());
             return "booking-page";

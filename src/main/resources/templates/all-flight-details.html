@@ -71,47 +71,7 @@
 </head>
 <body class="sl-shell sl-public">
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/}">
-            <i class="fas fa-plane-departure"></i> Skylink Airlines
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/}"><i class="fas fa-home"></i> Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" th:href="@{/api/flight/all}"><i class="fas fa-plane-departure"></i> Flights</a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/api/booking/dashboard}"><i class="fas fa-suitcase"></i> My Bookings</a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/api/user/profile}"><i class="fas fa-user"></i> My Profile</a>
-                </li>
-            </ul>
-
-            <div class="d-flex align-items-center" sec:authorize="!isAuthenticated()">
-                <a class="btn btn-login me-2" th:href="@{/api/auth/login}">Login</a>
-                <a class="btn btn-register" th:href="@{/api/auth/register}">Register</a>
-            </div>
-
-            <div class="d-flex align-items-center" sec:authorize="isAuthenticated()">
-                <div class="user-info me-3">
-                    <div class="user-avatar" th:text="${#strings.substring(T(org.springframework.security.core.context.SecurityContextHolder).getContext().getAuthentication().getName(), 0, 2).toUpperCase()}">US</div>
-                    <span sec:authentication="principal.username">User</span>
-                </div>
-                <form th:action="@{/api/auth/logout}" method="post" class="d-inline">
-                    <button type="submit" class="btn btn-logout">Logout</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <section class="flights-section">
     <div class="container">
@@ -166,10 +126,7 @@
     </div>
 </section>
 
-<footer class="footer">
-    <div class="container">
-    </div>
-</footer>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

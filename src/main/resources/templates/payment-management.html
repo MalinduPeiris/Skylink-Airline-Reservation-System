@@ -127,7 +127,7 @@
                             <h5 class="card-title">Payment #<span th:text="${payment.id}"></span></h5>
                             <p class="card-text">
                                 <strong>Booking ID:</strong> <span th:text="${payment.bookingId}"></span><br>
-                                <strong>Amount:</strong> Rs.<span th:text="${#numbers.formatDecimal(payment.amount, 1, 2)}"></span><br>
+                                <strong>Amount:</strong> Rs. <span th:text="${#numbers.formatDecimal(payment.amount, 1, 'COMMA', 2, 'POINT')}"></span><br>
                                 <strong>Transaction ID:</strong> <span th:text="${payment.transactionId}"></span><br>
                                 <strong>Date:</strong> <span th:text="${#dates.format(payment.paymentDate, 'dd MMM yyyy HH:mm')}"></span>
                             </p>
@@ -159,7 +159,7 @@
                                 <div class="modal-body">
                                     <p><strong>Payment ID:</strong> <span th:text="${payment.id}"></span></p>
                                     <p><strong>Booking ID:</strong> <span th:text="${payment.bookingId}"></span></p>
-                                    <p><strong>Amount:</strong> Rs.<span th:text="${#numbers.formatDecimal(payment.amount, 1, 2)}"></span></p>
+                                    <p><strong>Amount:</strong> Rs. <span th:text="${#numbers.formatDecimal(payment.amount, 1, 'COMMA', 2, 'POINT')}"></span></p>
                                     <p><strong>Status:</strong>
                                         <span class="badge"
                                               th:classappend="${payment.status == 'COMPLETED'} ? 'bg-success' :

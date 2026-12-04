@@ -15,20 +15,7 @@
     <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
 <body class="sl-shell sl-booking traveler-payment-page">
-<nav class="navbar navbar-dark navbar-expand-lg">
-    <div class="container">
-        <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPay" aria-controls="navPay" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navPay">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/api/user/profile"><i class="fas fa-user"></i> My Profile</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <header class="page-header">
     <div class="container">
@@ -110,7 +97,7 @@
                                 </div>
                                 <div class="d-grid mt-4">
                                     <button type="submit" class="btn payment-submit btn-lg">
-                                        <i class="fas fa-credit-card me-2"></i>Submit card payment · Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span>
+                                        <i class="fas fa-credit-card me-2"></i>Submit card payment · Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0.00</span>
                                     </button>
                                 </div>
                             </form>
@@ -140,7 +127,7 @@
                                 </div>
                                 <div class="d-grid mt-4">
                                     <button type="submit" class="btn payment-submit btn-lg">
-                                        <i class="fas fa-mobile-screen-button me-2"></i>Submit eZ Cash payment · Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span>
+                                        <i class="fas fa-mobile-screen-button me-2"></i>Submit eZ Cash payment · Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0.00</span>
                                     </button>
                                 </div>
                             </form>
@@ -162,12 +149,12 @@
                     <div class="summary-row"><span>Booking reference</span><strong>BK-<span th:text="${bookingId}">123456</span></strong></div>
                     <div class="summary-row"><span>Flight</span><strong th:text="${booking?.flight?.flightNumber}">FL123</strong></div>
                     <div class="summary-row"><span>Passengers</span><strong th:text="${booking?.passengers}">1</strong></div>
-                    <div class="summary-row"><span>Booking subtotal</span><strong>Rs.<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">299.99</span></strong></div>
+                    <div class="summary-row"><span>Booking subtotal</span><strong>Rs. <span th:text="${#numbers.formatDecimal(subtotal, 1, 'COMMA', 2, 'POINT')}">299.99</span></strong></div>
                     <div th:if="${booking?.bookingExtras != null && booking?.bookingExtras > 0}" class="summary-row included">
-                        <span>Extras included in subtotal</span><strong>Rs.<span th:text="${#numbers.formatDecimal(booking.bookingExtras, 1, 2)}">0.00</span></strong>
+                        <span>Extras included in subtotal</span><strong>Rs. <span th:text="${#numbers.formatDecimal(booking.bookingExtras, 1, 'COMMA', 2, 'POINT')}">0.00</span></strong>
                     </div>
-                    <div class="summary-row"><span>Payment fee</span><strong>Rs.<span th:text="${#numbers.formatDecimal(taxes, 1, 2)}">45.00</span></strong></div>
-                    <div class="summary-total"><span>Total to submit</span><strong>Rs.<span th:text="${#numbers.formatDecimal(total, 1, 2)}">344.99</span></strong></div>
+                    <div class="summary-row"><span>Payment fee</span><strong>Rs. <span th:text="${#numbers.formatDecimal(taxes, 1, 'COMMA', 2, 'POINT')}">45.00</span></strong></div>
+                    <div class="summary-total"><span>Total to submit</span><strong>Rs. <span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">344.99</span></strong></div>
                     <p class="summary-note"><i class="fas fa-circle-info me-1"></i>Submitting this amount creates a pending payment for finance review.</p>
                 </div>
             </div>
@@ -175,14 +162,12 @@
     </div>
 </main>
 
-<footer class="py-4 text-center text-muted">
-    <div class="container mb-3">
-        <a href="/api/user/profile" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i> Back to My Bookings
-        </a>
-    </div>
-    <div class="container">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Skylink Airlines. All rights reserved.</div>
-</footer>
+<div class="container-lg text-center mt-4">
+    <a href="/api/user/profile" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Back to My Bookings
+    </a>
+</div>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>

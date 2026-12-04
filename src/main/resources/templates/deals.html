@@ -11,16 +11,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
   <style>
     :root {
-      --primary-dark: #003d7a;
-      --primary: #0066cc;
-      --accent: #ffc400;
-      --light-bg: #f8f9fa;
+      --primary-dark: #071b37;
+      --primary: #154a83;
+      --secondary: #285f9c;
+      --accent: #dfb75d;
+      --dark: #071b37;
+      --light-bg: #f5f7fb;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'DM Sans', 'Segoe UI', sans-serif;
       background: var(--light-bg);
     }
 
@@ -90,7 +92,7 @@
 
 
     .hero-section {
-      background: linear-gradient(rgba(26, 42, 108, 0.85), rgba(13, 110, 253, 0.85)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+      background: linear-gradient(rgba(7, 27, 55, 0.82), rgba(21, 74, 131, 0.68)), url('/media/skylink-hero-poster.jpg');
       background-size: cover;
       background-position: center;
       color: white;
@@ -125,6 +127,7 @@
     .promo-carousel {
       position: relative;
       overflow: hidden;
+      padding: 12px 52px 22px;
     }
 
     .promo-carousel-inner {
@@ -134,7 +137,9 @@
     }
 
     .promo-card {
-      min-width: calc(25% - 15px);
+      min-width: 0;
+      width: calc(25% - 15px);
+      flex: 0 0 calc(25% - 15px);
       border-radius: 15px;
       overflow: hidden;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
@@ -160,6 +165,7 @@
     .promo-content {
       padding: 25px;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .discount-badge {
@@ -247,11 +253,11 @@
     }
 
     .carousel-nav-btn.prev {
-      left: -20px;
+      left: 5px;
     }
 
     .carousel-nav-btn.next {
-      right: -20px;
+      right: 5px;
     }
 
     .no-promos {
@@ -261,19 +267,28 @@
 
     @media (max-width: 768px) {
       .promo-card {
-        min-width: calc(50% - 10px);
+        width: calc(50% - 10px);
+        flex-basis: calc(50% - 10px);
       }
     }
 
     @media (max-width: 576px) {
+      .promo-carousel { padding: 12px 0 68px; }
       .promo-card {
-        min-width: calc(100% - 20px);
+        width: 100%;
+        flex-basis: 100%;
       }
       .carousel-nav-btn.prev {
-        left: 10px;
+        left: calc(50% - 48px);
+        top: auto;
+        bottom: 9px;
+        transform: none;
       }
       .carousel-nav-btn.next {
-        right: 10px;
+        right: calc(50% - 48px);
+        top: auto;
+        bottom: 9px;
+        transform: none;
       }
     }
   </style>
@@ -281,38 +296,7 @@
 </head>
 <body class="sl-shell sl-public">
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <i class="fas fa-plane-departure"></i> Skylink Airlines
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="/api/flight/all"><i class="fas fa-plane-departure"></i> Flights</a></li>
-        <li class="nav-item"><a class="nav-link" href="/deals"><i class="fas fa-tags"></i> Deals</a></li>
-        <li class="nav-item">
-          <a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}">Customer Support</a>
-        </li>
-        <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" href="/api/user/profile"><i class="fas fa-user"></i> Profile</a></li>
-      </ul>
-      <div class="ms-auto" th:if="${session.username == null}">
-        <a href="/api/auth/login" class="btn btn-login">Login</a>
-        <a href="/api/auth/register" class="btn btn-signup">Register</a>
-      </div>
-      <div class="user-info ms-3" th:if="${session.username != null}">
-        <i class="fas fa-user-circle" style="font-size: 20px;"></i>
-        <span th:text="${session.username}">User</span>
-        <form th:action="@{/api/auth/logout}" method="post" style="display: inline;">
-          <button type="submit" class="btn btn-login btn-sm">Logout</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <!-- Hero Section -->
 <section class="hero-section">
@@ -329,13 +313,15 @@
       <i class="fas fa-star me-2"></i>Exclusive Offers Just For You
     </h2>
     <p class="text-center mb-5">These offers are available through your account's promotion eligibility.</p>
-    <div class="promo-carousel">
-      <button class="carousel-nav-btn prev" onclick="moveSpecialCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
-      <button class="carousel-nav-btn next" onclick="moveSpecialCarousel(1)"><i class="fas fa-chevron-right"></i></button>
-      <div class="promo-carousel-inner" id="specialCarousel">
+    <div class="sl-featured-layout">
+      <div class="sl-featured-image" role="img" aria-label="Maldives island coastline">
+        <span class="sl-featured-kicker">SKYLINK COLLECTION</span>
+        <strong>Some journeys deserve a little more.</strong>
+      </div>
+      <div class="sl-featured-offers">
         <div class="promo-card" th:each="promo : ${specialPromotions}">
-          <span class="special-offers-badge">EXCLUSIVE</span>
           <div class="promo-header">
+            <span class="special-offers-badge">EXCLUSIVE</span>
             <h4 class="mb-0" th:text="${promo.targetCriteria}">Special Offer</h4>
           </div>
           <div class="promo-content">
@@ -349,9 +335,7 @@
               Valid: <span th:text="${promo.validityStartColombo}"></span> -
               <span th:text="${promo.validityEndColombo}"></span> (Sri Lanka time)
             </div>
-            <button class="btn btn-use-promo mt-3" onclick="window.location.href='/'">
-              <i class="fas fa-plane me-2"></i>Book Now
-            </button>
+            <a class="btn btn-use-promo mt-3" href="/api/flight/all"><i class="fas fa-plane me-2"></i>Explore flights</a>
           </div>
         </div>
       </div>
@@ -370,10 +354,7 @@
       <i class="fas fa-tags fa-4x text-muted mb-3"></i>
       <p class="text-muted">No promotions available at the moment. Check back soon!</p>
     </div>
-    <div class="promo-carousel" th:unless="${#lists.isEmpty(allPromotions)}">
-      <button class="carousel-nav-btn prev" onclick="moveAllCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
-      <button class="carousel-nav-btn next" onclick="moveAllCarousel(1)"><i class="fas fa-chevron-right"></i></button>
-      <div class="promo-carousel-inner" id="allCarousel">
+    <div class="sl-deals-grid" th:unless="${#lists.isEmpty(allPromotions)}">
         <div class="promo-card" th:each="promo : ${allPromotions}">
           <div class="promo-header">
             <h4 class="mb-0" th:text="${promo.targetCriteria}">Promotion Title</h4>
@@ -389,87 +370,14 @@
               Valid: <span th:text="${promo.validityStartColombo}"></span> -
               <span th:text="${promo.validityEndColombo}"></span> (Sri Lanka time)
             </div>
-            <button class="btn btn-use-promo mt-3" onclick="window.location.href='/'">
-              <i class="fas fa-plane me-2"></i>Book Now
-            </button>
+            <a class="btn btn-use-promo mt-3" href="/api/flight/all"><i class="fas fa-plane me-2"></i>Explore flights</a>
           </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  // Special Offers Carousel
-  let specialSlide = 0;
-  const specialCarousel = document.getElementById('specialCarousel');
-  const specialCards = specialCarousel ? specialCarousel.querySelectorAll('.promo-card') : [];
-  const specialPerView = window.innerWidth > 768 ? 4 : (window.innerWidth > 576 ? 2 : 1);
-  const maxSpecialSlide = Math.max(0, specialCards.length - specialPerView);
-
-  function moveSpecialCarousel(direction) {
-    if (!specialCarousel) return;
-    specialSlide += direction;
-    if (specialSlide > maxSpecialSlide) specialSlide = maxSpecialSlide;
-    if (specialSlide < 0) specialSlide = 0;
-    const cardWidth = specialCards[0].offsetWidth;
-    const gap = 20;
-    const moveAmount = (cardWidth + gap) * specialSlide;
-    specialCarousel.style.transform = `translateX(-${moveAmount}px)`;
-  }
-
-  // All Promotions Carousel
-  let allSlide = 0;
-  const allCarousel = document.getElementById('allCarousel');
-  const allCards = allCarousel ? allCarousel.querySelectorAll('.promo-card') : [];
-  const allPerView = window.innerWidth > 768 ? 4 : (window.innerWidth > 576 ? 2 : 1);
-  const maxAllSlide = Math.max(0, allCards.length - allPerView);
-
-  function moveAllCarousel(direction) {
-    if (!allCarousel) return;
-    allSlide += direction;
-    if (allSlide > maxAllSlide) allSlide = maxAllSlide;
-    if (allSlide < 0) allSlide = 0;
-    const cardWidth = allCards[0].offsetWidth;
-    const gap = 20;
-    const moveAmount = (cardWidth + gap) * allSlide;
-    allCarousel.style.transform = `translateX(-${moveAmount}px)`;
-  }
-
-  // Touch/Swipe support for mobile
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  function handleSwipe(carousel, moveFunction) {
-    if (!carousel) return;
-    carousel.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-    carousel.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      if (touchStartX - touchEndX > 50) {
-        moveFunction(1); // Swipe left
-      } else if (touchEndX - touchStartX > 50) {
-        moveFunction(-1); // Swipe right
-      }
-    });
-  }
-
-  handleSwipe(specialCarousel, moveSpecialCarousel);
-  handleSwipe(allCarousel, moveAllCarousel);
-
-  // Handle window resize
-  window.addEventListener('resize', () => {
-    if (specialCarousel) {
-      specialSlide = 0;
-      specialCarousel.style.transform = 'translateX(0)';
-    }
-    if (allCarousel) {
-      allSlide = 0;
-      allCarousel.style.transform = 'translateX(0)';
-    }
-  });
-</script>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 </body>
 </html>

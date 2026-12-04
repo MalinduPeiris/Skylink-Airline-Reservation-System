@@ -53,6 +53,7 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/static/**",
                                 "/images/**",
+                                "/media/**",
                                 "/favicon.ico"
                         ).permitAll()
 

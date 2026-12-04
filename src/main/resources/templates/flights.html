@@ -136,36 +136,7 @@
 <body class="sl-shell sl-public">
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/api/flight/all"><i class="fas fa-plane-departure me-1"></i> Flights</a></li>
-                <li class="nav-item"><a class="nav-link" href="/deals"><i class="fas fa-tags me-1"></i> Deals</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}"><i class="fas fa-headset me-1"></i> Support</a></li>
-                <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" href="/api/user/profile"><i class="fas fa-user me-1"></i> Profile</a></li>
-            </ul>
-            <div class="ms-3 d-flex align-items-center gap-2" th:if="${session.username == null}">
-                <a href="/api/auth/login" class="btn-nav-login">Login</a>
-                <a href="/api/auth/register" class="btn-nav-register">Register</a>
-            </div>
-            <div class="ms-3" th:if="${session.username != null}">
-                <div class="user-chip">
-                    <i class="fas fa-user-circle" style="font-size:18px;"></i>
-                    <span th:text="${session.username}">User</span>
-                    <form th:action="@{/api/auth/logout}" method="post" style="display:inline;margin:0;">
-                        <button type="submit" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.8);padding:3px 10px;border-radius:5px;font-size:12px;cursor:pointer;">Logout</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <!-- PAGE HEADER -->
 <div class="page-header">
@@ -242,7 +213,7 @@
     <!-- RESULTS META -->
     <div class="results-meta" th:if="${allFlights != null and !#lists.isEmpty(allFlights)}">
         <div class="results-count">
-            Showing <strong th:text="${#lists.size(allFlights)}">0</strong> available flights
+            Showing <strong th:text="${#lists.size(allFlights)}">0</strong> available <span th:text="${#lists.size(allFlights) == 1 ? 'flight' : 'flights'}">flights</span>
         </div>
         <div class="sort-group">
             <label for="sortSelect">Sort by:</label>
@@ -312,7 +283,7 @@
                 <!-- Price & Book -->
                 <div class="flight-price-col">
                     <div>
-                        <div class="fl-price">Rs.<span th:text="${#numbers.formatDecimal(flight.price,1,0)}">0</span></div>
+                        <div class="fl-price">Rs. <span th:text="${#numbers.formatDecimal(flight.price,1,'COMMA',0,'POINT')}">0</span></div>
                         <div class="fl-price-sub">per person</div>
                     </div>
                     <a class="btn-book-now" th:href="@{/api/booking/page(flightId=${flight.id}, passengers=1)}">
@@ -358,5 +329,6 @@
         rows.forEach(r => list.appendChild(r));
     }
 </script>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 </body>
 </html>
