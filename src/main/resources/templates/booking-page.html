@@ -27,19 +27,19 @@
 </nav>
 
 <!-- STEP BAR -->
-<div class="step-bar">
+<div class="step-bar" aria-label="Booking progress">
     <div class="step-inner">
-        <div class="step-item">
+        <div class="step-item" id="step-item-1" aria-current="step">
             <div class="step-circle active" id="sc1">1</div>
             <span class="step-label active" id="sl1">Passenger Details</span>
         </div>
         <div class="step-connector inactive" id="conn1"></div>
-        <div class="step-item">
+        <div class="step-item" id="step-item-2">
             <div class="step-circle inactive" id="sc2">2</div>
             <span class="step-label inactive" id="sl2">Travel Extras</span>
         </div>
         <div class="step-connector inactive" id="conn2"></div>
-        <div class="step-item">
+        <div class="step-item" id="step-item-3">
             <div class="step-circle inactive" id="sc3">3</div>
             <span class="step-label inactive" id="sl3">Review &amp; Pay</span>
         </div>
@@ -456,6 +456,9 @@
 
     function updateStepIndicators() {
         for (let i=1; i<=3; i++) {
+            const item = document.getElementById('step-item-'+i);
+            if (i === currentStep) item.setAttribute('aria-current', 'step');
+            else item.removeAttribute('aria-current');
             const circle = document.getElementById('sc'+i);
             const label = document.getElementById('sl'+i);
             if (i < currentStep) {
