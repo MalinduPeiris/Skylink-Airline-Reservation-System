@@ -313,13 +313,15 @@
       <i class="fas fa-star me-2"></i>Exclusive Offers Just For You
     </h2>
     <p class="text-center mb-5">These offers are available through your account's promotion eligibility.</p>
-    <div class="promo-carousel">
-      <button class="carousel-nav-btn prev" type="button" aria-label="Previous exclusive offer" onclick="moveSpecialCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
-      <button class="carousel-nav-btn next" type="button" aria-label="Next exclusive offer" onclick="moveSpecialCarousel(1)"><i class="fas fa-chevron-right"></i></button>
-      <div class="promo-carousel-inner" id="specialCarousel">
+    <div class="sl-featured-layout">
+      <div class="sl-featured-image" role="img" aria-label="Maldives island coastline">
+        <span class="sl-featured-kicker">SKYLINK COLLECTION</span>
+        <strong>Some journeys deserve a little more.</strong>
+      </div>
+      <div class="sl-featured-offers">
         <div class="promo-card" th:each="promo : ${specialPromotions}">
-          <span class="special-offers-badge">EXCLUSIVE</span>
           <div class="promo-header">
+            <span class="special-offers-badge">EXCLUSIVE</span>
             <h4 class="mb-0" th:text="${promo.targetCriteria}">Special Offer</h4>
           </div>
           <div class="promo-content">
@@ -352,10 +354,7 @@
       <i class="fas fa-tags fa-4x text-muted mb-3"></i>
       <p class="text-muted">No promotions available at the moment. Check back soon!</p>
     </div>
-    <div class="promo-carousel" th:unless="${#lists.isEmpty(allPromotions)}">
-      <button class="carousel-nav-btn prev" type="button" aria-label="Previous deal" onclick="moveAllCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
-      <button class="carousel-nav-btn next" type="button" aria-label="Next deal" onclick="moveAllCarousel(1)"><i class="fas fa-chevron-right"></i></button>
-      <div class="promo-carousel-inner" id="allCarousel">
+    <div class="sl-deals-grid" th:unless="${#lists.isEmpty(allPromotions)}">
         <div class="promo-card" th:each="promo : ${allPromotions}">
           <div class="promo-header">
             <h4 class="mb-0" th:text="${promo.targetCriteria}">Promotion Title</h4>
@@ -374,91 +373,11 @@
             <a class="btn btn-use-promo mt-3" href="/api/flight/all"><i class="fas fa-plane me-2"></i>Explore flights</a>
           </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  // Special Offers Carousel
-  let specialSlide = 0;
-  const specialCarousel = document.getElementById('specialCarousel');
-  const specialCards = specialCarousel ? specialCarousel.querySelectorAll('.promo-card') : [];
-  const specialPerView = window.innerWidth > 768 ? 4 : (window.innerWidth > 576 ? 2 : 1);
-  const maxSpecialSlide = Math.max(0, specialCards.length - specialPerView);
-  if (specialCarousel && !maxSpecialSlide) {
-    specialCarousel.style.justifyContent = 'center';
-    specialCarousel.parentElement.querySelectorAll('.carousel-nav-btn').forEach(button => button.hidden = true);
-  }
-
-  function moveSpecialCarousel(direction) {
-    if (!specialCarousel) return;
-    specialSlide += direction;
-    if (specialSlide > maxSpecialSlide) specialSlide = maxSpecialSlide;
-    if (specialSlide < 0) specialSlide = 0;
-    const cardWidth = specialCards[0].offsetWidth;
-    const gap = 20;
-    const moveAmount = (cardWidth + gap) * specialSlide;
-    specialCarousel.style.transform = `translateX(-${moveAmount}px)`;
-  }
-
-  // All Promotions Carousel
-  let allSlide = 0;
-  const allCarousel = document.getElementById('allCarousel');
-  const allCards = allCarousel ? allCarousel.querySelectorAll('.promo-card') : [];
-  const allPerView = window.innerWidth > 768 ? 4 : (window.innerWidth > 576 ? 2 : 1);
-  const maxAllSlide = Math.max(0, allCards.length - allPerView);
-  if (allCarousel && !maxAllSlide) {
-    allCarousel.style.justifyContent = 'center';
-    allCarousel.parentElement.querySelectorAll('.carousel-nav-btn').forEach(button => button.hidden = true);
-  }
-
-  function moveAllCarousel(direction) {
-    if (!allCarousel) return;
-    allSlide += direction;
-    if (allSlide > maxAllSlide) allSlide = maxAllSlide;
-    if (allSlide < 0) allSlide = 0;
-    const cardWidth = allCards[0].offsetWidth;
-    const gap = 20;
-    const moveAmount = (cardWidth + gap) * allSlide;
-    allCarousel.style.transform = `translateX(-${moveAmount}px)`;
-  }
-
-  // Touch/Swipe support for mobile
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  function handleSwipe(carousel, moveFunction) {
-    if (!carousel) return;
-    carousel.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-    carousel.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      if (touchStartX - touchEndX > 50) {
-        moveFunction(1); // Swipe left
-      } else if (touchEndX - touchStartX > 50) {
-        moveFunction(-1); // Swipe right
-      }
-    });
-  }
-
-  handleSwipe(specialCarousel, moveSpecialCarousel);
-  handleSwipe(allCarousel, moveAllCarousel);
-
-  // Handle window resize
-  window.addEventListener('resize', () => {
-    if (specialCarousel) {
-      specialSlide = 0;
-      specialCarousel.style.transform = 'translateX(0)';
-    }
-    if (allCarousel) {
-      allSlide = 0;
-      allCarousel.style.transform = 'translateX(0)';
-    }
-  });
-</script>
 <footer th:replace="~{fragments/site-shell :: footer}"></footer>
 </body>
 </html>

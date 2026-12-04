@@ -29,7 +29,7 @@ body.booking-confirmation-page { --navy:#10253f; --gold:#c99c4f; --ink:#172b40; 
     100% { opacity:0; transform:translate(82px,-35px) rotate(8deg); }
 }
 @keyframes submission-check-in { from { opacity:0; transform:scale(.72); } to { opacity:1; transform:scale(1); } }
-@keyframes submission-reveal { from { opacity:0; } to { opacity:1; } }
+@keyframes submission-reveal { from { opacity:.72; } to { opacity:1; } }
 .booking-confirmation-page .status-eyebrow { display:inline-flex; align-items:center; padding:6px 12px; border:1px solid rgba(233,200,135,.4); border-radius:999px; background:rgba(233,200,135,.11); color:#e9c887; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
 .booking-confirmation-page main.container { max-width:1210px; }
 .booking-confirmation-page .info-card,.booking-confirmation-page .next-card { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:#fff; box-shadow:0 14px 36px rgba(15,38,61,.07); }
