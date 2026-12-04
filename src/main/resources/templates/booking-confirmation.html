@@ -12,7 +12,7 @@
     <link rel="stylesheet" th:href="@{/css/booking-confirmation.css}" href="/css/booking-confirmation.css">
     <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body class="sl-shell sl-booking booking-confirmation-page" th:classappend="${submissionAnimation == true and booking != null and booking.payment != null and booking.payment.status == 'PENDING'} ? 'submission-animation' : ''">
+<body class="sl-shell sl-booking booking-confirmation-page" th:classappend="${submissionAnimation == true and booking != null and booking.status == 'PENDING'} ? 'submission-animation' : ''">
 <nav class="navbar navbar-dark navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
@@ -27,7 +27,7 @@
 </nav>
 <header class="confirmation-header">
     <div class="container">
-        <div th:if="${submissionAnimation == true and booking != null and booking.payment != null and booking.payment.status == 'PENDING'}" class="submission-flight-mark" aria-hidden="true">
+        <div th:if="${submissionAnimation == true and booking != null and booking.status == 'PENDING'}" class="submission-flight-mark" aria-hidden="true">
             <svg class="submission-trail" viewBox="0 0 128 80" focusable="false">
                 <path d="M22 59 C39 27 68 10 104 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
             </svg>
@@ -40,9 +40,9 @@
                 <path d="m10 17 5 5 9-10" fill="none" stroke="#10253f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
-        <h1 class="submission-heading" th:text="${booking != null and booking.payment != null and booking.payment.status == 'PENDING' ? 'Payment submitted!' : 'Booking status'}">Booking status</h1>
-        <span th:if="${booking != null and booking.payment != null and booking.payment.status == 'PENDING'}" class="status-eyebrow confirmation-status-badge"><i class="far fa-clock me-2" aria-hidden="true"></i>Pending finance review</span>
-        <p class="submission-description" th:text="${booking != null and booking.payment != null and booking.payment.status == 'PENDING' ? 'Your payment is pending Finance Executive approval. Your booking will be confirmed only after approval.' : 'Visit My Bookings to see the current status of your reservation.'}">Visit My Bookings to see the current status of your reservation.</p>
+        <h1 class="submission-heading" th:text="${booking != null and booking.status == 'PENDING' ? 'Payment submitted!' : 'Booking status'}">Booking status</h1>
+        <span th:if="${booking != null and booking.status == 'PENDING'}" class="status-eyebrow confirmation-status-badge"><i class="far fa-clock me-2" aria-hidden="true"></i>Pending finance review</span>
+        <p class="submission-description" th:text="${booking != null and booking.status == 'PENDING' ? 'Your payment is pending Finance Executive approval. Your booking will be confirmed only after approval.' : 'Visit My Bookings to see the current status of your reservation.'}">Visit My Bookings to see the current status of your reservation.</p>
     </div>
 </header>
 <main class="container my-5">
@@ -61,7 +61,7 @@
                     <div class="detail"><span>Booking reference</span><strong>BK-<span th:text="${booking.id}">123456</span></strong></div>
                     <div class="detail"><span>Transaction ID</span><strong th:text="${transactionId}">TXN-ABC123</strong></div>
                     <div class="detail" th:if="${booking.bookingDate != null}"><span>Booking date</span><strong th:text="${#dates.format(booking.bookingDate, 'MMM dd, yyyy')}">Oct 15, 2023</strong></div>
-                    <div class="detail" th:if="${amount != null}"><span>Amount submitted</span><strong>Rs.<span th:text="${#numbers.formatDecimal(amount, 1, 2)}">0.00</span></strong></div>
+                    <div class="detail" th:if="${amount != null}"><span>Amount submitted</span><strong>Rs.<span th:text="${#numbers.formatDecimal(amount, 1, 'COMMA', 2, 'POINT')}">0.00</span></strong></div>
                     <div class="detail"><span>Payment status</span><strong class="pending-status" th:text="${booking.payment != null ? booking.payment.status : 'PENDING'}">PENDING</strong></div>
                     <div class="detail"><span>Booking status</span><strong class="pending-status" th:text="${booking.status}">PENDING</strong></div>
                 </div>
@@ -88,7 +88,7 @@
             </section>
         </div>
         <div class="col-lg-4">
-            <aside class="next-card" th:if="${booking.payment != null and booking.payment.status == 'PENDING'}">
+            <aside class="next-card" th:if="${booking.status == 'PENDING'}">
                 <span class="status-eyebrow">What happens next</span>
                 <h2>Finance review</h2>
                 <ol>
@@ -99,7 +99,7 @@
                 <p>Check My Bookings for the current status before making travel plans.</p>
                 <a href="/api/user/profile" class="btn action-button w-100">View My Bookings</a>
             </aside>
-            <aside class="next-card" th:unless="${booking.payment != null and booking.payment.status == 'PENDING'}">
+            <aside class="next-card" th:unless="${booking.status == 'PENDING'}">
                 <span class="status-eyebrow">Latest status</span>
                 <h2>Check your booking</h2>
                 <p>The status shown above reflects the payment information available when this page loaded. Open My Bookings for the latest decision before making travel plans.</p>
