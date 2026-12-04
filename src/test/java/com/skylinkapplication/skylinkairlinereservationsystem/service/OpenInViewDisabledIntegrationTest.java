@@ -113,6 +113,27 @@ class OpenInViewDisabledIntegrationTest {
     }
 
     @Test
+    void authenticationAndTravelerPagesRenderRealControlsAndLkrAmounts() throws Exception {
+        mockMvc.perform(get("/api/auth/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-password-toggle=\"password\"")));
+        mockMvc.perform(get("/api/auth/register"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"role\" value=\"FREQUENT_TRAVELER\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Reservation Manager</option>"))));
+        mockMvc.perform(get("/api/auth/password-reset")
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"currentPassword\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Resetting..."))));
+        mockMvc.perform(get("/api/user/profile")
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("price-amount\">Rs.")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Save Preferences"))));
+    }
+
+    @Test
     void publicRegistrationCannotAssignStaffRoleAndPasswordChangeRequiresCurrentSecret() throws Exception {
         mockMvc.perform(post("/api/auth/register").with(csrf())
                         .param("username", "new_traveler")
