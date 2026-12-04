@@ -142,6 +142,19 @@ body.sl-auth :is(.login-container,.register-container,.reset-container,.password
   box-shadow: 0 24px 70px rgba(0,0,0,.27);
   width: min(100%, 460px);
 }
+body.sl-auth .register-container { width: min(100%,620px); max-width: 620px; }
+body.sl-auth .sl-auth-card { width: min(100%,480px); background: #fff; border-radius: var(--sl-radius-lg); overflow: hidden; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) { padding: 32px 28px; text-align: center; color: #fff; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) h1 { font-size: clamp(1.5rem,3vw,2rem); line-height: 1.2; font-weight: 750; margin: 8px 0; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) p { color: #e0eaf5; margin-bottom: 0; }
+body.sl-auth .password-reset-header { background: linear-gradient(125deg,var(--sl-navy),#194781); }
+body.sl-auth .password-reset-body { padding: 30px; }
+body.sl-auth .sl-auth-mark { color: var(--sl-gold); font-size: 2rem; }
+body.sl-auth .sl-auth-back { display: block; margin-top: 20px; text-align: center; font-weight: 650; color: var(--sl-blue); }
+body.sl-auth .form-control,body.sl-auth .register-container :is(input,select,textarea) { min-height: 44px; }
+body.sl-auth .register-container .two-column { grid-template-columns: minmax(0,1fr); }
+body.sl-auth .register-container .password-field input { padding-right: 4.4rem; }
+body.sl-auth .password-reset-container .password-field input { padding-right: 4.4rem; }
 body.sl-auth :is(.login-header,.register-header,.reset-header) {
   background: linear-gradient(125deg,var(--sl-navy),#194781);
 }

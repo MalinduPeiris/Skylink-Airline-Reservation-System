@@ -59,10 +59,11 @@ public class SecurityConfig {
                          .requestMatchers(
                                 "/api/auth/register",
                                 "/api/auth/login",
-                                "/api/auth/password-reset",
                                 "/api/auth/logout",
                                 "/logout"
                         ).permitAll()
+
+                        .requestMatchers("/api/auth/password-reset").authenticated()
 
                          .requestMatchers(
                                 "/api/flight/search",

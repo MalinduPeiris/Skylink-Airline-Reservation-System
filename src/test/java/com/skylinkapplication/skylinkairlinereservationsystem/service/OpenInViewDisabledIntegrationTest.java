@@ -18,6 +18,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.MediaType;
 
 import java.util.Date;
 import java.util.List;
@@ -109,6 +110,49 @@ class OpenInViewDisabledIntegrationTest {
         passenger.setDateOfBirth(new Date(0));
         passenger.setCountry("Sri Lanka");
         passengerRepository.save(passenger);
+    }
+
+    @Test
+    void publicRegistrationCannotAssignStaffRoleAndPasswordChangeRequiresCurrentSecret() throws Exception {
+        mockMvc.perform(post("/api/auth/register").with(csrf())
+                        .param("username", "new_traveler")
+                        .param("email", "new_traveler@example.test")
+                        .param("password", "SafeTraveler123!")
+                        .param("phonenumber", "0771234567")
+                        .param("address", "Colombo")
+                        .param("role", "IT_SYSTEM_ENGINEER"))
+                .andExpect(status().is3xxRedirection());
+        assertThat(userRepository.findByUsername("new_traveler")).isPresent()
+                .get().extracting(User::getRole).isEqualTo(Role.FREQUENT_TRAVELER);
+
+        mockMvc.perform(post("/api/auth/register/api").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"api_traveler\",\"email\":\"api_traveler@example.test\",\"password\":\"SafeTraveler123!\",\"phonenumber\":\"0771234567\",\"address\":\"Colombo\",\"role\":\"FINANCE_EXECUTIVE\"}"))
+                .andExpect(status().isOk());
+        assertThat(userRepository.findByUsername("api_traveler")).isPresent()
+                .get().extracting(User::getRole).isEqualTo(Role.FREQUENT_TRAVELER);
+
+        mockMvc.perform(get("/api/auth/password-reset"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/api/auth/login"));
+        mockMvc.perform(post("/api/auth/password-reset").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .param("currentPassword", "wrong-password")
+                        .param("newPassword", "ChangedPassword123!"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Current password is incorrect")));
+        assertThat(passwordEncoder.matches("isolated-test-password",
+                userRepository.findByUsername("osiv_traveler").orElseThrow().getPassword())).isTrue();
+
+        mockMvc.perform(post("/api/auth/password-reset").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .param("currentPassword", "isolated-test-password")
+                        .param("newPassword", "ChangedPassword123!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"));
+        assertThat(passwordEncoder.matches("ChangedPassword123!",
+                userRepository.findByUsername("osiv_traveler").orElseThrow().getPassword())).isTrue();
     }
 
     @Test
