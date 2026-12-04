@@ -287,14 +287,14 @@ body.sl-public .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
 body.sl-public .search-header { margin-bottom: 30px; }
 body.sl-public .flight-result-card { border: 1px solid var(--sl-border); }
 body.sl-public .flight-result-card .location h3 { overflow-wrap: anywhere; font-size: clamp(1.2rem,3vw,2rem); }
-body.sl-shell :is(h1,.section-title,.page-title,.page-heading,.form-heading) { font-family: var(--sl-display); letter-spacing: -.035em; }
+body.sl-shell :is(h1,.section-title,.page-title,.page-heading) { font-family: var(--sl-display); letter-spacing: -.035em; }
 body.sl-shell :is(.flight-card,.flight-result-card,.flight-row,.promo-card,.bk-card,.summary-card,.card-elevated,.info-card,.next-card,.panel,.metric-card) {
   box-shadow: 0 18px 48px rgba(6,23,44,.085);
 }
 body.sl-public .sl-destination-card { min-height: 230px; position: relative; overflow: hidden; justify-content: flex-end; border: 1px solid rgba(255,255,255,.18); transition: transform .28s ease, box-shadow .28s ease, filter .28s ease; }
 body.sl-public .sl-destination-card:hover { transform: translateY(-5px); filter: saturate(1.12); box-shadow: 0 24px 48px rgba(6,23,44,.2); }
 body.sl-public .sl-destination-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.16); backdrop-filter:blur(10px); }
-body.sl-public .sl-destination-name { font-family:var(--sl-display); font-size:clamp(1.5rem,2.5vw,2rem); text-shadow:0 2px 15px rgba(0,0,0,.34); }
+body.sl-public .sl-destination-name { font-family:var(--sl-font); font-size:clamp(1.5rem,2.5vw,2rem); text-shadow:0 2px 15px rgba(0,0,0,.34); }
 body.sl-public .sl-destination-bangkok { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/bangkok.jpg') center/cover; }
 body.sl-public .sl-destination-chennai { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/chennai.jpg') center/cover; }
 body.sl-public .sl-destination-male { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/male.jpg') center/cover; }
@@ -302,7 +302,7 @@ body.sl-public .sl-destination-kuala-lumpur { background:linear-gradient(180deg,
 
 /* One responsive traveler shell for discovery, checkout, and account pages. */
 body.sl-shell .sl-site-nav { position:sticky; top:0; z-index:1040; min-height:74px; padding:10px 0; background:linear-gradient(105deg,rgba(6,23,44,.97),rgba(11,32,59,.95) 65%,rgba(21,55,91,.95)); border-bottom:1px solid rgba(217,182,111,.28); box-shadow:0 12px 32px rgba(6,23,44,.18); backdrop-filter:blur(18px); }
-body.sl-shell .sl-site-nav .sl-brand,body.sl-shell .sl-site-footer .sl-brand { display:inline-flex; align-items:center; gap:4px; color:#fff; font-family:var(--sl-display); font-size:1.56rem; font-weight:800; letter-spacing:.045em; text-decoration:none; white-space:nowrap; }
+body.sl-shell .sl-site-nav .sl-brand,body.sl-shell .sl-site-footer .sl-brand { display:inline-flex; align-items:center; gap:4px; color:#fff; font-family:var(--sl-font); font-size:1.56rem; font-weight:800; letter-spacing:.045em; text-decoration:none; white-space:nowrap; }
 body.sl-shell .sl-brand span:not(.sl-brand-mark) { color:var(--sl-gold); }
 body.sl-shell .sl-brand-mark { display:inline-grid; place-items:center; width:36px; height:36px; margin-right:7px; border:1px solid rgba(217,182,111,.52); border-radius:11px; background:linear-gradient(145deg,rgba(217,182,111,.23),rgba(255,255,255,.08)); color:#f7dfac; font-family:Arial,sans-serif; font-size:1.3rem; line-height:1; transform:rotate(-25deg); }
 body.sl-shell .sl-site-nav .nav-link { position:relative; padding:11px 13px; color:#e7edf6 !important; font-size:.86rem; font-weight:650; letter-spacing:.01em; white-space:nowrap; }
@@ -391,3 +391,22 @@ body.sl-public #flightRefineSubmit:disabled { opacity:.78; cursor:wait; }
   body.sl-public .search-header h1 { font-size: 1.7rem; }
   body.sl-public .flight-arrow { flex-basis: auto; transform: rotate(90deg); }
 }
+
+/* Reading scale: display serif for page titles, one sans family for UI and data. */
+body.sl-shell { font-variant-numeric: tabular-nums; }
+body.sl-shell :is(.navbar,.topbar,.sidebar,.sl-site-footer,.sl-brand,button,.btn,input,select,textarea,table,.form-heading,.metric-value,.stat-value,.price-tag,.price-amount,.flight-price,.fl-price,.total-amount,.summary-total,.route-time,.fl-time) { font-family: var(--sl-font) !important; }
+body.sl-shell :is(h3,h4,h5,h6,.form-heading) { font-family: var(--sl-font); letter-spacing: -.015em; }
+body.sl-public :is(.sl-featured-offers,.sl-deals-grid) .promo-header h4,body.sl-public .search-box h3 { font-family: var(--sl-font); }
+body.sl-shell :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),select,textarea,.form-control,.form-select,.field-input,.extra-select) { font-size: 16px !important; }
+body.sl-shell :is(label,.form-label,.field-lbl,.form-lbl,.extra-label) { font-size: 13px !important; line-height: 1.4; }
+body.sl-shell :is(.form-label,.field-lbl,.form-lbl,.extra-label) { color: #354d65 !important; }
+body.sl-shell :is(input,textarea)::placeholder { color: #60748a; opacity: 1; }
+body.sl-public :is(.search-box,.search-form-section) { border: 1px solid #cbd9e5; box-shadow: 0 20px 46px rgba(6,23,44,.14); }
+body.sl-public :is(.search-box,.search-form-section) :is(input,select,.form-control,.form-select) { background-color: #fff; border-color: #b9cadb; color: #10253f; }
+body.sl-public :is(.route-time,.fl-time) { font-size: clamp(24px,2vw,26px) !important; line-height: 1.15; font-weight: 800; }
+body.sl-public .flight-result-card .location p.fw-bold { font-size: clamp(24px,2vw,26px); color: #10253f; line-height: 1.2; }
+body.sl-public :is(.flight-price,.fl-price,.price-tag) { font-size: clamp(26px,2.2vw,30px) !important; line-height: 1.2; font-weight: 800; }
+body.sl-public :is(.flight-price,.fl-price,.price-tag) small { font-size: 13px; font-weight: 500; }
+body.sl-booking :is(.total-amount,.summary-total strong,.review-total .value),body.sl-traveler .price-amount { font-size: clamp(26px,2.2vw,30px) !important; line-height: 1.2; font-weight: 800; }
+body.sl-staff :is(.metric-value,.stat-value) { font-size: clamp(26px,2.2vw,30px); line-height: 1.2; }
+body.sl-shell :is(.route-time,.fl-time,.flight-price,.fl-price,.price-tag,.price-amount,.total-amount,.summary-total strong,.metric-value,.stat-value,table td) { font-variant-numeric: tabular-nums; }
