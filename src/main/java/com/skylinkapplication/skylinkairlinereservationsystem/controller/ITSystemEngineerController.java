@@ -143,7 +143,6 @@ public class ITSystemEngineerController {
             model.addAttribute("frequentTravelers", frequentTravelers);
             model.addAttribute("activeBookings", activeBookings);
             model.addAttribute("pendingTickets", pendingTickets);
-            model.addAttribute("systemAlerts", 0); // Placeholder
             model.addAttribute("recentUsers", lastUsers);
             model.addAttribute("recentBookings", lastBookings);
             model.addAttribute("bookingTrends", bookingTrends);

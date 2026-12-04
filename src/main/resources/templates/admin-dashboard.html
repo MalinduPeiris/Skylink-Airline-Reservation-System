@@ -719,12 +719,12 @@
     </style>
     <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body class="sl-shell sl-staff">
+<body class="sl-shell sl-staff sl-admin-dashboard">
 
 <!-- TOP BAR -->
 <nav class="topbar">
     <div class="d-flex align-items-center gap-4">
-        <a class="brand" href="#">
+        <a class="brand" href="/dashboard/it-system-engineer/dashboard">
             <div class="brand-icon"><i class="fas fa-plane-departure"></i></div>
             <div>
                 <div class="brand-name">SKY<span>LINK</span></div>
@@ -733,18 +733,14 @@
         </a>
     </div>
     <div class="topbar-right">
-        <div class="sys-status">
-            <div class="status-dot"></div>
-            ALL SYSTEMS OPERATIONAL
-        </div>
         <div class="dropdown">
-            <div class="user-chip dropdown-toggle" data-bs-toggle="dropdown">
+            <button type="button" class="user-chip dropdown-toggle" data-bs-toggle="dropdown" aria-label="Open account menu">
                 <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
                 <div class="user-info">
                     <div class="user-name">IT System Engineer</div>
-                    <div class="user-role">SUPER ACCESS</div>
+                    <div class="user-role">IT OPERATIONS</div>
                 </div>
-            </div>
+            </button>
             <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="/api/user/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
                 <li><a class="dropdown-item" href="/api/auth/password-reset"><i class="fas fa-key me-2"></i>Change Password</a></li>
@@ -782,18 +778,6 @@
                 <i class="fas fa-chart-line"></i> Finance
             </a>
         </div>
-        <div class="sidebar-label">System</div>
-        <div class="sidebar-section">
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-shield-alt"></i> Security
-            </a>
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-database"></i> Database
-            </a>
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-cog"></i> Settings
-            </a>
-        </div>
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -805,7 +789,7 @@
                 <div class="page-breadcrumb">SKYLINK / <span>IT-SYSTEM-ENGINEER</span> / DASHBOARD</div>
             </div>
             <div class="header-actions">
-                <a href="#" class="btn-industrial btn-cyber">
+                <a href="/dashboard/it-system-engineer/dashboard" class="btn-industrial btn-cyber">
                     <i class="fas fa-sync-alt"></i> REFRESH
                 </a>
             </div>
@@ -826,11 +810,11 @@
             <div class="metric-card green">
                 <div class="metric-glow"></div>
                 <div class="metric-icon"><i class="fas fa-plane"></i></div>
-                <div class="metric-label">Active Bookings</div>
+                <div class="metric-label">Confirmed Bookings</div>
                 <div class="metric-value" th:text="${activeBookings}">0</div>
                 <div class="metric-sub positive">
                     <i class="fas fa-check-circle"></i>
-                    Confirmed & Active
+                    All confirmed bookings
                 </div>
             </div>
             <div class="metric-card amber">
@@ -841,16 +825,6 @@
                 <div class="metric-sub warning">
                     <i class="fas fa-exclamation-circle"></i>
                     Awaiting Resolution
-                </div>
-            </div>
-            <div class="metric-card red">
-                <div class="metric-glow"></div>
-                <div class="metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                <div class="metric-label">System Alerts</div>
-                <div class="metric-value" th:text="${systemAlerts}">0</div>
-                <div class="metric-sub neutral">
-                    <i class="fas fa-shield-alt"></i>
-                    No Critical Alerts
                 </div>
             </div>
         </div>
@@ -876,43 +850,26 @@
                 <div class="panel-header">
                     <div class="panel-title">
                         <i class="fas fa-broadcast-tower"></i>
-                        LIVE ACTIVITY
+                        ACCOUNT &amp; BOOKING RECORDS
                     </div>
-                    <div class="panel-badge">REAL-TIME</div>
+                    <div class="panel-badge">SELECTED RECORDS</div>
                 </div>
                 <div class="panel-body" style="padding: 0 20px;">
                     <div th:each="user : ${recentUsers}" class="activity-item">
                         <div class="activity-dot dot-cyan"></div>
                         <div class="activity-content">
-                            <div class="activity-type">USER REGISTRATION</div>
-                            <div class="activity-text"><strong th:text="${user.username}">username</strong> registered</div>
+                            <div class="activity-type">USER ACCOUNT</div>
+                            <div class="activity-text"><strong th:text="${user.username}">username</strong></div>
                         </div>
-                        <div class="activity-time">RECENT</div>
                     </div>
                     <div th:each="booking : ${recentBookings}" class="activity-item">
                         <div class="activity-dot dot-green"></div>
                         <div class="activity-content">
                             <div class="activity-type">FLIGHT BOOKING</div>
-                            <div class="activity-text">Booking <strong th:text="'#' + ${booking.id}">#001</strong> confirmed</div>
+                            <div class="activity-text">Booking <strong th:text="${'#' + booking.id}">#001</strong> <span th:text="${booking.status}">status</span></div>
                         </div>
-                        <div class="activity-time">RECENT</div>
                     </div>
-                    <div class="activity-item">
-                        <div class="activity-dot dot-amber"></div>
-                        <div class="activity-content">
-                            <div class="activity-type">SYSTEM</div>
-                            <div class="activity-text">Database backup completed</div>
-                        </div>
-                        <div class="activity-time">5M AGO</div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-dot dot-cyan"></div>
-                        <div class="activity-content">
-                            <div class="activity-type">SECURITY SCAN</div>
-                            <div class="activity-text">No threats detected</div>
-                        </div>
-                        <div class="activity-time">10M AGO</div>
-                    </div>
+                    <div class="sl-staff-empty" th:if="${(recentUsers == null or #lists.isEmpty(recentUsers)) and (recentBookings == null or #lists.isEmpty(recentBookings))}">No user or booking records to display yet.</div>
                 </div>
             </div>
         </div>
@@ -941,10 +898,6 @@
                     <div class="qa-icon"><i class="fas fa-users-cog"></i></div>
                     <div class="qa-label">Users</div>
                 </a>
-                <a href="#" class="qa-item">
-                    <div class="qa-icon"><i class="fas fa-cog"></i></div>
-                    <div class="qa-label">System Settings</div>
-                </a>
             </div>
         </div>
     </main>
@@ -954,8 +907,10 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function () {
-        const bookingTrendData = /*[[${#strings.listJoin(bookingTrends, ',')}]]*/ [65, 59, 80, 81, 56, 72];
-        const monthLabels = /*[[${#strings.listJoin(monthLabels, ',')}]]*/ ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+        const bookingTrendData = /*[[${bookingTrends}]]*/ [];
+        const monthLabels = /*[[${monthLabels}]]*/ [];
+
+        if (typeof Chart !== 'function') return;
 
         const ctx = document.getElementById('bookingChart').getContext('2d');
 

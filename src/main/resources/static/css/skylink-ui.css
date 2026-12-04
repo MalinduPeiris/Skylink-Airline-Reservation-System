@@ -114,6 +114,11 @@ body.sl-staff :is(.page-title,.page-heading) { color: var(--sl-navy); letter-spa
 body.sl-staff :is(.page-crumb,.breadcrumb) { color: var(--sl-muted); }
 body.sl-staff :is(.badge,.status-badge) { font-weight: 700; letter-spacing: .02em; }
 body.sl-staff :is(.btn,.action-btn) { border-radius: 9px; }
+body.sl-staff .sl-staff-empty { padding: 28px 20px; color: var(--sl-muted); text-align: center; }
+body.sl-admin-dashboard .metrics-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+body.sl-admin-dashboard .user-chip { border: 1px solid rgba(255,255,255,.2); cursor: pointer; }
+body.sl-staff .table-responsive { border-radius: 12px; }
+@media(max-width: 760px) { body.sl-admin-dashboard .metrics-grid { grid-template-columns: minmax(0,1fr); } }
 
 /* Public and traveler surfaces share the same brand without replacing their content. */
 body.sl-public, body.sl-traveler { --primary: var(--sl-blue); --primary-dark: var(--sl-navy); --accent: var(--sl-gold); }

@@ -113,6 +113,18 @@ class OpenInViewDisabledIntegrationTest {
     }
 
     @Test
+    void itDashboardShowsActualBookingStatusWithoutFabricatedSystemActivity() throws Exception {
+        mockMvc.perform(get("/dashboard/it-system-engineer/dashboard")
+                        .with(user("system_staff").roles("IT_SYSTEM_ENGINEER")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin-dashboard"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("PENDING")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("No threats detected"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Database backup completed"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("ALL SYSTEMS OPERATIONAL"))));
+    }
+
+    @Test
     void authenticationAndTravelerPagesRenderRealControlsAndLkrAmounts() throws Exception {
         mockMvc.perform(get("/api/auth/login"))
                 .andExpect(status().isOk())

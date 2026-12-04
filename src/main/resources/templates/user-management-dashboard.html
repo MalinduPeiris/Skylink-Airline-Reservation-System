@@ -680,7 +680,7 @@
 <!-- TOPBAR -->
 <nav class="topbar">
     <div class="d-flex align-items-center gap-4">
-        <a class="brand" href="#">
+        <a class="brand" href="/dashboard/it-system-engineer/dashboard">
             <div class="brand-icon"><i class="fas fa-plane-departure"></i></div>
             <div>
                 <div class="brand-name">SKY<span>LINK</span></div>
@@ -689,18 +689,14 @@
         </a>
     </div>
     <div class="topbar-right">
-        <div class="sys-status">
-            <div class="status-dot"></div>
-            ALL SYSTEMS OPERATIONAL
-        </div>
         <div class="dropdown">
-            <div class="user-chip dropdown-toggle" data-bs-toggle="dropdown">
+            <button type="button" class="user-chip dropdown-toggle" data-bs-toggle="dropdown" aria-label="Open account menu">
                 <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
                 <div class="user-info">
                     <div class="user-name">IT System Engineer</div>
-                    <div class="user-role">SUPER ACCESS</div>
+                    <div class="user-role">IT OPERATIONS</div>
                 </div>
-            </div>
+            </button>
             <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="/api/user/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
                 <li><a class="dropdown-item" href="/api/auth/password-reset"><i class="fas fa-key me-2"></i>Change Password</a></li>
@@ -736,18 +732,6 @@
             </a>
             <a href="/dashboard/it-system-engineer/finance" class="nav-link-custom">
                 <i class="fas fa-chart-line"></i> Finance
-            </a>
-        </div>
-        <div class="sidebar-label">System</div>
-        <div class="sidebar-section">
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-shield-alt"></i> Security
-            </a>
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-database"></i> Database
-            </a>
-            <a href="#" class="nav-link-custom">
-                <i class="fas fa-cog"></i> Settings
             </a>
         </div>
     </aside>
