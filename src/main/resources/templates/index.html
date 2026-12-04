@@ -43,7 +43,8 @@
 
         /* HERO */
         .hero { background:linear-gradient(180deg,rgba(0,24,69,0.78) 0%,rgba(0,34,88,0.61) 60%,rgba(0,45,98,0.7) 100%), url('/media/skylink-hero-poster.jpg') center/cover no-repeat; min-height:540px; display:flex; align-items:center; padding:100px 20px 140px; text-align:center; position:relative; overflow:hidden; isolation:isolate; }
-        .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+        .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; transition:opacity .7s ease; }
+        .hero-video.is-ready { opacity:1; }
         .hero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,24,69,.78),rgba(0,34,88,.54) 60%,rgba(0,45,98,.76)); z-index:1; }
         .hero > .container { z-index:2 !important; }
         .hero::after { z-index:3; }
@@ -178,36 +179,7 @@
 <body class="sl-shell sl-public">
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-lg">
-        <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/api/flight/all"><i class="fas fa-plane-departure me-1"></i> Flights</a></li>
-                <li class="nav-item"><a class="nav-link" href="/deals"><i class="fas fa-tags me-1"></i> Deals</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}"><i class="fas fa-headset me-1"></i> Support</a></li>
-                <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" href="/api/user/profile"><i class="fas fa-user me-1"></i> Profile</a></li>
-            </ul>
-            <div class="ms-3 d-flex align-items-center gap-2" th:if="${session.username == null}">
-                <a href="/api/auth/login" class="btn-nav-login">Login</a>
-                <a href="/api/auth/register" class="btn-nav-register">Register</a>
-            </div>
-            <div class="ms-3" th:if="${session.username != null}">
-                <div class="user-chip">
-                    <i class="fas fa-user-circle" style="font-size:18px;"></i>
-                    <span th:text="${session.username}">User</span>
-                    <form th:action="@{/api/auth/logout}" method="post" style="display:inline;margin:0;">
-                        <button type="submit" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.8);padding:3px 10px;border-radius:5px;font-size:12px;cursor:pointer;">Logout</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <!-- HERO -->
 <section class="hero">
@@ -276,7 +248,7 @@
             <a th:href="@{/api/flight/all}" class="see-all">Explore all flights <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="sl-destination-grid" th:if="${destinations != null and !#lists.isEmpty(destinations)}">
-            <a class="sl-destination-card" th:each="destination : ${destinations}" th:classappend="${destination == 'Colombo' ? ' sl-destination-colombo' : (destination == 'Singapore' ? ' sl-destination-singapore' : (destination == 'Dubai' ? ' sl-destination-dubai' : ''))}" th:href="@{/api/flight/search(destination=${destination})}">
+            <a class="sl-destination-card" th:each="destination : ${destinations}" th:classappend="${' sl-destination-' + #strings.replace(#strings.toLowerCase(destination), ' ', '-')}" th:href="@{/api/flight/search(destination=${destination})}">
                 <span class="sl-destination-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
                 <span class="sl-destination-name" th:text="${destination}">Destination</span>
                 <span class="sl-destination-action">View flights <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -368,46 +340,21 @@
 </section>
 
 <!-- FOOTER -->
-<footer>
-    <div class="footer-grid">
-        <div>
-            <div class="footer-brand"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></div>
-            <div class="footer-desc">Your trusted partner for comfortable, reliable, and unforgettable air travel experiences worldwide. Where every journey is crafted with care.</div>
-        </div>
-        <div>
-            <div class="footer-title">Quick Links</div>
-            <ul class="footer-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/api/flight/all">All Flights</a></li>
-                <li><a href="/deals">Special Offers</a></li>
-                <li><a th:href="@{/api/user/support/tickets(userId=${session.userId})}">Customer Support</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="footer-title">Your journey</div>
-            <ul class="footer-links">
-                <li><a th:href="@{/api/user/profile}">My account</a></li>
-                <li><a th:href="@{/api/user/profile}">My bookings</a></li>
-                <li><a th:href="@{/api/user/support/tickets(userId=${session.userId})}">Support tickets</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <span>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Skylink Airlines. All rights reserved.</span>
-    </div>
-</footer>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   (() => {
     const video = document.querySelector('.hero-video');
     const motion = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
+    video.addEventListener('canplay', () => video.classList.add('is-ready'));
     const updateVideo = () => {
       if (motion.matches) {
         if (!video.src) video.src = video.dataset.src;
         video.play().catch(() => {});
       } else {
         video.pause();
+        video.classList.remove('is-ready');
         video.removeAttribute('src');
         video.load();
       }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navigation" class="navbar navbar-expand-lg navbar-dark sl-site-nav" aria-label="Primary navigation">
+    <div class="container-lg">
+        <a class="navbar-brand sl-brand" th:href="@{/}" aria-label="SkyLink home">
+            <span class="sl-brand-mark" aria-hidden="true">✈</span> SKY<span>LINK</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#slNavLinks"
+                aria-controls="slNavLinks" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="slNavLinks">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/api/flight/all}">Flights</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/deals}">Deals</a></li>
+                <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}">Support</a></li>
+                <li class="nav-item" th:if="${session.username == null}"><a class="nav-link" th:href="@{/api/auth/login}">Support</a></li>
+                <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" th:href="@{/api/user/profile}">My account</a></li>
+            </ul>
+            <div class="sl-nav-actions" th:if="${session.username == null}">
+                <a class="sl-nav-login" th:href="@{/api/auth/login}">Sign in</a>
+                <a class="sl-nav-register" th:href="@{/api/auth/register}">Join SkyLink <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="sl-nav-actions" th:if="${session.username != null}">
+                <span class="sl-nav-user" th:text="${session.username}">Traveler</span>
+                <form th:action="@{/api/auth/logout}" method="post">
+                    <button class="sl-nav-signout" type="submit">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="sl-site-footer">
+    <div class="container-lg sl-site-footer-inner">
+        <div class="sl-site-footer-brand">
+            <a th:href="@{/}" class="sl-brand" aria-label="SkyLink home"><span class="sl-brand-mark" aria-hidden="true">✈</span> SKY<span>LINK</span></a>
+            <p>Thoughtful journeys, from the first search to the final arrival.</p>
+        </div>
+        <nav class="sl-site-footer-links" aria-label="Footer navigation">
+            <div><strong>Explore</strong><a th:href="@{/}">Home</a><a th:href="@{/api/flight/all}">Flights</a><a th:href="@{/deals}">Deals</a></div>
+            <div><strong>Your journey</strong><a th:if="${session.username != null}" th:href="@{/api/user/profile}">My account &amp; bookings</a><a th:if="${session.username == null}" th:href="@{/api/auth/login}">Sign in</a><a th:if="${session.username != null}" th:href="@{/api/user/support/tickets(userId=${session.userId})}">Support tickets</a><a th:if="${session.username == null}" th:href="@{/api/auth/login}">Support</a></div>
+        </nav>
+        <div class="sl-site-footer-bottom">
+            <span>© <span th:text="${#dates.year(#dates.createNow())}">2026</span> SkyLink Airlines</span>
+            <span>Designed for effortless discovery</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

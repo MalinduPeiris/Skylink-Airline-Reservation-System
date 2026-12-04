@@ -664,35 +664,7 @@
 </head>
 <body class="sl-shell sl-traveler">
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container-lg">
-    <a class="navbar-brand" href="/">
-      <i class="fas fa-plane-departure"></i> SKYLINK
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarContent">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/api/flight/search"><i class="fas fa-search"></i> Search Flights</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}">Customer Support</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="/api/user/profile"><i class="fas fa-user"></i> My Account</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/api/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <!-- Hero Section -->
 <div class="hero-section">
@@ -807,7 +779,7 @@
                   </div>
                 </div>
                 <div class="flight-price">
-                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
+                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 'COMMA', 2, 'POINT')}">150,000.00</span></div>
                   <span class="days-badge" th:if="${booking.status != 'CANCELLED' and booking.daysLeft != null}" th:text="${booking.daysLeft + ' days left'}">5 days left</span>
                 </div>
               </div>
@@ -864,7 +836,7 @@
                   </div>
                 </div>
                 <div class="flight-price">
-                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
+                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 'COMMA', 2, 'POINT')}">150,000.00</span></div>
                 </div>
               </div>
 
@@ -1084,8 +1056,8 @@
               <div class="mb-2"><strong>Booking Date:</strong> ${bookingDate.toLocaleDateString() || 'N/A'}</div>
               <div class="mb-2"><strong>Status:</strong> <span class="status-badge ${booking.status === 'CONFIRMED' ? 'confirmed' : (booking.status === 'PENDING' ? 'pending' : 'cancelled')}">${booking.status || 'N/A'}</span></div>
               <div class="mb-2"><strong>Passengers:</strong> ${booking.passengers || 'N/A'}</div>
-              <div class="mb-2"><strong>Total Price:</strong> Rs.${booking.totalPrice ? booking.totalPrice.toFixed(2) : '0.00'}</div>
-              ${booking.bookingExtras && booking.bookingExtras > 0 ? `<div class="mb-2"><strong>Extras:</strong> Rs.${booking.bookingExtras.toFixed(2)}</div>` : ''}
+              <div class="mb-2"><strong>Total Price:</strong> Rs. ${Number(booking.totalPrice || 0).toLocaleString('en-LK', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
+              ${booking.bookingExtras && booking.bookingExtras > 0 ? `<div class="mb-2"><strong>Extras:</strong> Rs. ${Number(booking.bookingExtras).toLocaleString('en-LK', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>` : ''}
               ${booking.promoCode ? `<div class="mb-2"><strong>Promo Code:</strong> ${booking.promoCode}</div>` : ''}
             </div>
           </div>
@@ -1161,5 +1133,6 @@
     });
   }, 5000);
 </script>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 </body>
 </html>

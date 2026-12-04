@@ -296,34 +296,7 @@
 </head>
 <body class="sl-shell sl-public">
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container">
-    <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span style="color:var(--accent)">LINK</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="/api/flight/all"><i class="fas fa-plane-departure"></i> Flights</a></li>
-        <li class="nav-item"><a class="nav-link" href="/deals"><i class="fas fa-tags"></i> Deals</a></li>
-        <li class="nav-item"><a class="nav-link" th:href="@{/api/user/support/tickets(userId=${session.userId})}">Support</a></li>
-        <li class="nav-item" th:if="${session.username != null}"><a class="nav-link" href="/api/user/profile"><i class="fas fa-user"></i> Profile</a></li>
-      </ul>
-      <div class="ms-auto" th:if="${session.username == null}">
-        <a href="/api/auth/login" class="btn btn-login">Login</a>
-        <a href="/api/auth/register" class="btn btn-signup">Register</a>
-      </div>
-      <div class="user-info ms-3" th:if="${session.username != null}">
-        <i class="fas fa-user-circle" style="font-size: 20px;"></i>
-        <span th:text="${session.username}">User</span>
-        <form th:action="@{/api/auth/logout}" method="post" style="display: inline;">
-          <button type="submit" class="btn btn-login btn-sm">Logout</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</nav>
+<nav th:replace="~{fragments/site-shell :: navigation}"></nav>
 
 <!-- Hero Section -->
 <section class="hero-section">
@@ -486,5 +459,6 @@
     }
   });
 </script>
+<footer th:replace="~{fragments/site-shell :: footer}"></footer>
 </body>
 </html>

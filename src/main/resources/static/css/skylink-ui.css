@@ -1,20 +1,24 @@
 /* SkyLink's shared visual foundation. Page-specific styles retain their layout rules. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
 :root {
-  --sl-navy: #0b1f3a;
-  --sl-midnight: #081426;
-  --sl-blue: #2458a6;
-  --sl-gold: #d6ad60;
+  --sl-navy: #0b203b;
+  --sl-midnight: #06172c;
+  --sl-blue: #214f86;
+  --sl-gold: #d9b66f;
   --sl-white: #fff;
-  --sl-surface: #f6f8fc;
+  --sl-surface: #f5f7fb;
   --sl-ink: #17233b;
   --sl-muted: #69788f;
   --sl-line: #dce4ef;
+  --sl-border: var(--sl-line);
   --sl-success: #13795b;
   --sl-warning: #986010;
   --sl-error: #b42332;
   --sl-radius: 16px;
+  --sl-radius-lg: 18px;
   --sl-shadow: 0 12px 36px rgba(11,31,58,.09);
-  --sl-font: Inter, "Segoe UI", Arial, sans-serif;
+  --sl-font: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --sl-display: "Playfair Display", Georgia, serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -143,7 +147,7 @@ body.sl-promotion-detail .sl-promotion-actions .btn { white-space: normal; }
 
 /* Public and traveler surfaces share the same brand without replacing their content. */
 body.sl-public, body.sl-traveler { --primary: var(--sl-blue); --primary-dark: var(--sl-navy); --accent: var(--sl-gold); }
-body.sl-public :is(.navbar,nav), body.sl-traveler .navbar {
+body.sl-public .navbar, body.sl-traveler .navbar {
   background: linear-gradient(105deg,var(--sl-midnight),var(--sl-navy),#143c70);
 }
 body.sl-public :is(.card,.flight-card,.search-box), body.sl-traveler :is(.profile-card,.booking-card) {
@@ -283,6 +287,72 @@ body.sl-public .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
 body.sl-public .search-header { margin-bottom: 30px; }
 body.sl-public .flight-result-card { border: 1px solid var(--sl-border); }
 body.sl-public .flight-result-card .location h3 { overflow-wrap: anywhere; font-size: clamp(1.2rem,3vw,2rem); }
+body.sl-shell :is(h1,.section-title,.page-title,.page-heading,.form-heading) { font-family: var(--sl-display); letter-spacing: -.035em; }
+body.sl-shell :is(.flight-card,.flight-result-card,.flight-row,.promo-card,.bk-card,.summary-card,.card-elevated,.info-card,.next-card,.panel,.metric-card) {
+  box-shadow: 0 18px 48px rgba(6,23,44,.085);
+}
+body.sl-public .sl-destination-card { min-height: 230px; position: relative; overflow: hidden; justify-content: flex-end; border: 1px solid rgba(255,255,255,.18); transition: transform .28s ease, box-shadow .28s ease, filter .28s ease; }
+body.sl-public .sl-destination-card:hover { transform: translateY(-5px); filter: saturate(1.12); box-shadow: 0 24px 48px rgba(6,23,44,.2); }
+body.sl-public .sl-destination-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.16); backdrop-filter:blur(10px); }
+body.sl-public .sl-destination-name { font-family:var(--sl-display); font-size:clamp(1.5rem,2.5vw,2rem); text-shadow:0 2px 15px rgba(0,0,0,.34); }
+body.sl-public .sl-destination-bangkok { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/bangkok.jpg') center/cover; }
+body.sl-public .sl-destination-chennai { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/chennai.jpg') center/cover; }
+body.sl-public .sl-destination-male { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/male.jpg') center/cover; }
+body.sl-public .sl-destination-kuala-lumpur { background:linear-gradient(180deg,rgba(6,23,44,.08),rgba(6,23,44,.86)),url('/images/showcase/kuala-lumpur.jpg') center/cover; }
+
+/* One responsive traveler shell for discovery, checkout, and account pages. */
+body.sl-shell .sl-site-nav { position:sticky; top:0; z-index:1040; min-height:74px; padding:10px 0; background:linear-gradient(105deg,rgba(6,23,44,.97),rgba(11,32,59,.95) 65%,rgba(21,55,91,.95)); border-bottom:1px solid rgba(217,182,111,.28); box-shadow:0 12px 32px rgba(6,23,44,.18); backdrop-filter:blur(18px); }
+body.sl-shell .sl-site-nav .sl-brand,body.sl-shell .sl-site-footer .sl-brand { display:inline-flex; align-items:center; gap:4px; color:#fff; font-family:var(--sl-display); font-size:1.56rem; font-weight:800; letter-spacing:.045em; text-decoration:none; white-space:nowrap; }
+body.sl-shell .sl-brand span:not(.sl-brand-mark) { color:var(--sl-gold); }
+body.sl-shell .sl-brand-mark { display:inline-grid; place-items:center; width:36px; height:36px; margin-right:7px; border:1px solid rgba(217,182,111,.52); border-radius:11px; background:linear-gradient(145deg,rgba(217,182,111,.23),rgba(255,255,255,.08)); color:#f7dfac; font-family:Arial,sans-serif; font-size:1.3rem; line-height:1; transform:rotate(-25deg); }
+body.sl-shell .sl-site-nav .nav-link { position:relative; padding:11px 13px; color:#e7edf6 !important; font-size:.86rem; font-weight:650; letter-spacing:.01em; white-space:nowrap; }
+body.sl-shell .sl-site-nav .nav-link::after { content:''; position:absolute; height:2px; bottom:5px; left:13px; right:13px; border-radius:2px; background:var(--sl-gold); transform:scaleX(0); transform-origin:center; transition:transform .22s ease; }
+body.sl-shell .sl-site-nav .nav-link:hover,body.sl-shell .sl-site-nav .nav-link:focus-visible { color:#fff !important; }
+body.sl-shell .sl-site-nav .nav-link:hover::after,body.sl-shell .sl-site-nav .nav-link:focus-visible::after { transform:scaleX(1); }
+body.sl-shell .sl-nav-actions { display:flex; align-items:center; gap:10px; margin-left:18px; }
+body.sl-shell .sl-nav-actions form { margin:0; }
+body.sl-shell :is(.sl-nav-login,.sl-nav-register,.sl-nav-signout) { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 17px; border-radius:9px; font-size:.82rem; font-weight:750; text-decoration:none; white-space:nowrap; }
+body.sl-shell .sl-nav-login,body.sl-shell .sl-nav-signout { border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.06); color:#fff; }
+body.sl-shell .sl-nav-login:hover,body.sl-shell .sl-nav-signout:hover { background:rgba(255,255,255,.16); color:#fff; }
+body.sl-shell .sl-nav-register { border:1px solid #efd293; background:linear-gradient(135deg,#f1d396,#d9b66f); color:var(--sl-midnight); box-shadow:0 6px 18px rgba(217,182,111,.2); }
+body.sl-shell .sl-nav-register:hover { background:#f4dca8; color:var(--sl-midnight); transform:translateY(-1px); }
+body.sl-shell .sl-nav-user { display:block; max-width:135px; overflow:hidden; text-overflow:ellipsis; color:#e3ebf5; font-size:.76rem; font-weight:650; white-space:nowrap; }
+body.sl-shell .sl-site-nav .navbar-toggler { border:1px solid rgba(255,255,255,.32); border-radius:9px; min-width:44px; min-height:44px; }
+
+body.sl-shell .sl-site-footer { margin-top:48px; padding:46px 0 22px; background:radial-gradient(circle at 82% 10%,rgba(217,182,111,.10),transparent 32%),linear-gradient(125deg,#06172c,#0b203b 70%,#14365d); color:#e2eaf5; border-top:1px solid rgba(217,182,111,.34); }
+body.sl-shell .sl-site-footer-inner { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px 56px; }
+body.sl-shell .sl-site-footer-brand p { max-width:320px; margin:15px 0 0; color:#b9c8d9; font-size:.89rem; line-height:1.7; }
+body.sl-shell .sl-site-footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; background:transparent; }
+body.sl-shell .sl-site-footer-links > div { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+body.sl-shell .sl-site-footer-links strong { color:#f0cf8e; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
+body.sl-shell .sl-site-footer-links a { color:#d3deeb; font-size:.85rem; text-decoration:none; }
+body.sl-shell .sl-site-footer-links a:hover { color:#fff; text-decoration:underline; text-decoration-color:var(--sl-gold); text-underline-offset:4px; }
+body.sl-shell .sl-site-footer-bottom { grid-column:1/-1; display:flex; justify-content:space-between; gap:16px; padding-top:20px; border-top:1px solid rgba(255,255,255,.14); color:#adbed0; font-size:.76rem; }
+
+/* Shared premium surface treatments retain every existing form and action. */
+body.sl-shell :is(.search-box,.search-form-section,.bk-card,.summary-card,.card-elevated,.info-card,.next-card) { border:1px solid rgba(149,171,196,.24); border-radius:18px; }
+body.sl-public .search-box { background:rgba(255,255,255,.96); backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(6,23,44,.13); }
+body.sl-public .flight-result-card:hover,body.sl-public .flight-row:hover,body.sl-public .flight-card:hover { box-shadow:0 24px 50px rgba(6,23,44,.15); }
+body.sl-shell :is(.search-btn,.btn-book-flight,.btn-book-now,.btn-use-promo,.btn-next,.btn-confirm,.payment-submit) { background:linear-gradient(135deg,#efce8f,#d6ad60) !important; color:#071c35 !important; border-color:#d6ad60 !important; box-shadow:0 8px 22px rgba(177,132,52,.16); font-weight:750; }
+body.sl-shell :is(.search-btn,.btn-book-flight,.btn-book-now,.btn-use-promo,.btn-next,.btn-confirm,.payment-submit):hover { background:linear-gradient(135deg,#f7dda9,#e1bb72) !important; color:#071c35 !important; transform:translateY(-2px); box-shadow:0 13px 26px rgba(177,132,52,.25); }
+body.sl-booking :is(.page-header,.confirmation-header) { background:radial-gradient(circle at 80% 20%,rgba(217,182,111,.12),transparent 32%),linear-gradient(115deg,#06172c,#123457 75%,#1a4569); }
+body.sl-staff .topbar { background:linear-gradient(110deg,#06172c,#0b203b 75%,#173a61); backdrop-filter:blur(12px); }
+body.sl-staff .sidebar { background:linear-gradient(180deg,#0b203b,#07182e); }
+body.sl-staff .sidebar :is(.nav-item,.nav-link-custom).active { background:#24558c; box-shadow:inset 3px 0 var(--sl-gold); }
+body.sl-staff :is(.panel,.metric-card,.stat-card,.content-card) { border-radius:16px; box-shadow:0 16px 38px rgba(6,23,44,.075); }
+body.sl-staff :is(.page-title,.page-heading) { font-family:var(--sl-display); }
+body.sl-shell :is(a,button,input,select,textarea):focus-visible { outline:3px solid var(--sl-gold); outline-offset:3px; }
+@media(max-width:991px) {
+  body.sl-shell .sl-site-nav .navbar-collapse { margin-top:12px; padding:14px; border:1px solid rgba(255,255,255,.15); border-radius:14px; background:#0c2543; box-shadow:0 18px 30px rgba(6,23,44,.2); }
+  body.sl-shell .sl-site-nav .nav-link { padding:10px 12px; }
+  body.sl-shell .sl-nav-actions { margin:14px 0 0; padding-top:14px; border-top:1px solid rgba(255,255,255,.14); }
+}
+@media(max-width:600px) {
+  body.sl-shell .sl-site-footer-inner { grid-template-columns:minmax(0,1fr); }
+  body.sl-shell .sl-site-footer-links { gap:16px; }
+  body.sl-shell .sl-site-footer-bottom { flex-direction:column; gap:5px; }
+  body.sl-shell .sl-site-nav .sl-brand { font-size:1.4rem; }
+}
 @media(max-width: 900px) {
   body.sl-public :is(.sl-destination-grid,.sl-featured-grid,.sl-offer-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   body.sl-public .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
