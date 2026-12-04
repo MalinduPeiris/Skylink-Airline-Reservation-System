@@ -41,7 +41,16 @@ class ShowcaseProfileIntegrationTest {
 
     @Test
     void publicShowcaseRendersWhileBookingStillRequiresAuthentication() throws Exception {
-        mvc.perform(get("/")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Your Journey")));
+        mvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Your Journey")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-nav")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-footer")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-destination-singapore")));
+        mvc.perform(get("/deals"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-nav")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("sl-site-footer")));
         mvc.perform(get("/media/skylink-hero.mp4")).andExpect(status().isOk()).andExpect(content().contentType("video/mp4"));
         mvc.perform(get("/api/booking/page").param("flightId", "9101")).andExpect(status().is3xxRedirection());
     }
