@@ -121,6 +121,8 @@ public class FlightController {
         try {
             List<FlightDTO> flights = flightService.getAllFlights();
             model.addAttribute("allFlights", flights);
+            model.addAttribute("origins", flightService.getAllOrigins());
+            model.addAttribute("destinations", flightService.getAllDestinations());
             logger.info("All flights page loaded: {} flights", flights.size());
             return "flights";
         } catch (Exception e) {

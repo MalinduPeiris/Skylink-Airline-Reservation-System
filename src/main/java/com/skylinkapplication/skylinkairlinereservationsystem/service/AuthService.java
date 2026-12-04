@@ -267,9 +267,9 @@ public class AuthService {
 	}
 
 	@Transactional
-	public void resetPassword(String email, String newPassword) {
-		if (email == null || email.trim().isEmpty()) {
-			throw new IllegalArgumentException("Email is required");
+	public void changePassword(String username, String currentPassword, String newPassword) {
+		if (username == null || currentPassword == null || currentPassword.isEmpty()) {
+			throw new IllegalArgumentException("Current password is required");
 		}
 		if (newPassword == null || newPassword.trim().isEmpty()) {
 			throw new IllegalArgumentException("New password is required");
@@ -279,8 +279,11 @@ public class AuthService {
 					"Password must be at least 8 characters long and contain at least one uppercase letter, " +
 							"one lowercase letter, and one digit");
 		}
-		User user = userRepository.findByEmail(email)
-				.orElseThrow(() -> new RuntimeException("Email not found"));
+		User user = userRepository.findByUsername(username)
+				.orElseThrow(() -> new IllegalArgumentException("Current password is incorrect"));
+		if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
+			throw new IllegalArgumentException("Current password is incorrect");
+		}
 		user.setPassword(passwordEncoder.encode(newPassword));
 		userRepository.save(user);
 	}

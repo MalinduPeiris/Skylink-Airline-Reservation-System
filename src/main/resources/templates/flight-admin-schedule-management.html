@@ -148,11 +148,12 @@
     ::-webkit-scrollbar-track{background:var(--bg-void);}
     ::-webkit-scrollbar-thumb{background:var(--border-dim);border-radius:3px;}
   </style>
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body>
+<body class="sl-shell sl-staff">
 <!-- TOPBAR -->
 <nav class="topbar">
-  <a class="brand" href="#">
+  <a class="brand" href="/dashboard/it-system-engineer/dashboard">
     <div class="brand-icon"><i class="fas fa-plane-departure"></i></div>
     <div>
       <div class="brand-name">SKY<span>LINK</span></div>
@@ -160,15 +161,14 @@
     </div>
   </a>
   <div class="topbar-right">
-    <div class="sys-status"><div class="status-dot"></div>ALL SYSTEMS OPERATIONAL</div>
     <div class="dropdown">
-      <div class="user-chip dropdown-toggle" data-bs-toggle="dropdown">
+      <button type="button" class="user-chip dropdown-toggle" data-bs-toggle="dropdown" aria-label="Open account menu">
         <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
         <div>
           <div class="user-name">IT System Engineer</div>
-          <div class="user-role">SUPER ACCESS</div>
+          <div class="user-role">FLIGHT OPERATIONS</div>
         </div>
-      </div>
+      </button>
       <ul class="dropdown-menu dropdown-menu-end">
         <li><a class="dropdown-item" href="/api/user/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
         <li><a class="dropdown-item" href="/api/auth/password-reset"><i class="fas fa-key me-2"></i>Change Password</a></li>
@@ -193,11 +193,6 @@
       <a href="/dashboard/it-system-engineer/promotions" class="nav-link-custom"><i class="fas fa-tags"></i> Promotions</a>
       <a href="/dashboard/it-system-engineer/support-tickets" class="nav-link-custom"><i class="fas fa-headset"></i> Support Tickets</a>
       <a href="/dashboard/it-system-engineer/finance" class="nav-link-custom"><i class="fas fa-chart-line"></i> Finance</a>
-    </div>
-    <div class="sidebar-label">System</div>
-    <div class="sidebar-section">
-      <a href="#" class="nav-link-custom"><i class="fas fa-shield-alt"></i> Security</a>
-      <a href="#" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a>
     </div>
   </aside>
 

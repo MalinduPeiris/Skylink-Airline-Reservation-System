@@ -1,0 +1,294 @@
+/* SkyLink's shared visual foundation. Page-specific styles retain their layout rules. */
+:root {
+  --sl-navy: #0b1f3a;
+  --sl-midnight: #081426;
+  --sl-blue: #2458a6;
+  --sl-gold: #d6ad60;
+  --sl-white: #fff;
+  --sl-surface: #f6f8fc;
+  --sl-ink: #17233b;
+  --sl-muted: #69788f;
+  --sl-line: #dce4ef;
+  --sl-success: #13795b;
+  --sl-warning: #986010;
+  --sl-error: #b42332;
+  --sl-radius: 16px;
+  --sl-shadow: 0 12px 36px rgba(11,31,58,.09);
+  --sl-font: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body.sl-shell { color: var(--sl-ink); font-family: var(--sl-font); background-color: var(--sl-surface); }
+body.sl-shell *, body.sl-shell *::before, body.sl-shell *::after { box-sizing: border-box; }
+body.sl-shell :is(a,button,input,select,textarea,[role="button"]):focus-visible {
+  outline: 3px solid var(--sl-gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(214,173,96,.24);
+}
+body.sl-shell :is(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
+body.sl-shell :is(input,select,textarea) { min-width: 0; }
+body.sl-shell :is(.card,.panel,.metric-card,.profile-card,.login-container,.register-container) {
+  border-radius: var(--sl-radius);
+}
+body.sl-shell :is(.form-control,.form-select) {
+  border-color: var(--sl-line);
+  border-radius: 10px;
+  min-height: 44px;
+}
+body.sl-shell :is(.form-control,.form-select):focus {
+  border-color: var(--sl-blue);
+  box-shadow: 0 0 0 4px rgba(36,88,166,.13);
+}
+body.sl-shell :is(.btn,button) { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+body.sl-shell :is(.btn-primary,.search-btn) { background-color: var(--sl-blue); border-color: var(--sl-blue); color: white; }
+body.sl-shell :is(.btn-primary,.search-btn):hover { background-color: #194982; border-color: #194982; }
+body.sl-shell :is(.table-responsive,.table-container,.table-wrap) { max-width: 100%; overflow-x: auto; }
+body.sl-shell table { border-collapse: separate; border-spacing: 0; }
+body.sl-shell table th { font-weight: 700; letter-spacing: .02em; }
+body.sl-shell table tbody tr { transition: background-color .18s ease; }
+body.sl-shell table tbody tr:hover { background-color: rgba(36,88,166,.045); }
+body.sl-shell .alert { border-radius: 12px; }
+body.sl-shell .alert-success { color: #0d6049; background: #e9f7f1; border-color: #b9e5d1; }
+body.sl-shell .alert-warning { color: #79500f; background: #fff7e7; border-color: #f0d89b; }
+body.sl-shell .alert-danger { color: #982433; background: #fff0f1; border-color: #f0bdc4; }
+
+/* A consistent staff shell across administration, finance, promotion, and support. */
+body.sl-staff {
+  --bg-void: var(--sl-surface);
+  --bg-primary: var(--sl-surface);
+  --bg-panel: var(--sl-white);
+  --bg-card: var(--sl-white);
+  --bg-elevated: #f0f4fa;
+  --page-bg: var(--sl-surface);
+  --card-bg: var(--sl-white);
+  --card-border: var(--sl-line);
+  --border: var(--sl-line);
+  --border-dim: var(--sl-line);
+  --text-primary: var(--sl-ink);
+  --text-secondary: #4d607a;
+  --text-muted: var(--sl-muted);
+  --blue: var(--sl-blue);
+  --accent-cyan: var(--sl-blue);
+  --accent-electric: #3671c3;
+  --accent-amber: var(--sl-warning);
+  --accent-green: var(--sl-success);
+  --sidebar-bg: var(--sl-navy);
+  --sidebar-active-bg: var(--sl-blue);
+  --sidebar-hover: rgba(255,255,255,.1);
+  --sidebar-text: #ced9e9;
+  --font: var(--sl-font);
+  --font-body: var(--sl-font);
+  --font-display: var(--sl-font);
+  background: var(--sl-surface);
+}
+body.sl-staff .topbar {
+  background: linear-gradient(105deg,var(--sl-midnight),var(--sl-navy));
+  color: var(--sl-white);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 24px rgba(8,20,38,.12);
+}
+body.sl-staff .topbar::after { background: linear-gradient(90deg,transparent,var(--sl-gold),transparent); }
+body.sl-staff .brand-icon, body.sl-staff .user-avatar { background: var(--sl-blue); color: white; }
+body.sl-staff .brand-name, body.sl-staff .user-name { color: white; }
+body.sl-staff .brand-name span { color: var(--sl-gold); }
+body.sl-staff .brand-sub, body.sl-staff .user-role { color: #c6d3e5; }
+body.sl-staff .user-chip, body.sl-staff .sys-pill, body.sl-staff .sys-status {
+  color: #e4edfa; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18);
+}
+body.sl-staff .sidebar {
+  background: var(--sl-navy);
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+body.sl-staff .sidebar-label { color: #acbfd7; }
+body.sl-staff .sidebar :is(.nav-item,.nav-link-custom) { color: #d5e0ef; border-radius: 9px; }
+body.sl-staff .sidebar :is(.nav-item,.nav-link-custom) i { color: #c0d0e5; }
+body.sl-staff .sidebar :is(.nav-item,.nav-link-custom):hover { color: white; background: rgba(255,255,255,.12); }
+body.sl-staff .sidebar :is(.nav-item,.nav-link-custom).active {
+  color: white; background: var(--sl-blue); box-shadow: inset 3px 0 var(--sl-gold);
+}
+body.sl-staff :is(.main,.main-content) { min-width: 0; }
+body.sl-staff :is(.panel,.metric-card,.stat-card,.content-card) {
+  border: 1px solid var(--sl-line); box-shadow: var(--sl-shadow);
+}
+body.sl-staff :is(.page-title,.page-heading) { color: var(--sl-navy); letter-spacing: -.035em; }
+body.sl-staff :is(.page-crumb,.breadcrumb) { color: var(--sl-muted); }
+body.sl-staff :is(.badge,.status-badge) { font-weight: 700; letter-spacing: .02em; }
+body.sl-staff :is(.btn,.action-btn) { border-radius: 9px; }
+body.sl-staff .sl-staff-empty { padding: 28px 20px; color: var(--sl-muted); text-align: center; }
+body.sl-admin-dashboard .metrics-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+body.sl-admin-dashboard .user-chip { border: 1px solid rgba(255,255,255,.2); cursor: pointer; }
+body.sl-staff .table-responsive { border-radius: 12px; }
+/* The reservation screen uses an older fixed header and tab sidebar. */
+body.sl-reservation .dashboard-header { background: linear-gradient(105deg,var(--sl-midnight),var(--sl-navy),#143c70); }
+body.sl-reservation .airline-logo i { color: var(--sl-gold); }
+body.sl-reservation .sidebar .nav-link { color: #d5e0ef; }
+body.sl-reservation .sidebar .nav-link:hover { color: white; background: rgba(255,255,255,.12); }
+body.sl-reservation .sidebar .nav-link.active { color: white; background: var(--sl-blue); }
+body.sl-reservation :is(.booking-table,.flight-table,.payment-table) { max-width: 100%; overflow-x: auto; }
+body.sl-reservation :is(.booking-table,.flight-table,.payment-table) table { min-width: 920px; }
+body.sl-promotion-detail .header { background: linear-gradient(105deg,var(--sl-midnight),var(--sl-navy),#143c70); }
+body.sl-promotion-detail .logo i { color: var(--sl-gold); }
+body.sl-promotion-detail .sl-promotion-actions,
+body.sl-promotion-detail .sl-promotion-action-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.sl-promotion-detail .sl-promotion-actions { justify-content: space-between; }
+body.sl-promotion-detail .sl-promotion-action-group form { display: inline-flex !important; margin: 0; }
+body.sl-promotion-detail .sl-promotion-actions .btn { white-space: normal; }
+@media (max-width: 600px) {
+  body.sl-promotion-detail .sl-promotion-actions,
+  body.sl-promotion-detail .sl-promotion-action-group { flex-direction: column; align-items: stretch; width: 100%; }
+  body.sl-promotion-detail .sl-promotion-actions .btn,
+  body.sl-promotion-detail .sl-promotion-action-group form button { display: block; width: 100%; }
+}
+@media(max-width: 760px) { body.sl-admin-dashboard .metrics-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Public and traveler surfaces share the same brand without replacing their content. */
+body.sl-public, body.sl-traveler { --primary: var(--sl-blue); --primary-dark: var(--sl-navy); --accent: var(--sl-gold); }
+body.sl-public :is(.navbar,nav), body.sl-traveler .navbar {
+  background: linear-gradient(105deg,var(--sl-midnight),var(--sl-navy),#143c70);
+}
+body.sl-public :is(.card,.flight-card,.search-box), body.sl-traveler :is(.profile-card,.booking-card) {
+  box-shadow: var(--sl-shadow);
+}
+body.sl-traveler :is(.profile-header,.dashboard-header) { background: linear-gradient(120deg,var(--sl-navy),var(--sl-blue)); }
+body.sl-support-page .hero-section {
+  background: radial-gradient(circle at 80% 20%,rgba(214,173,96,.16),transparent 34%),
+              linear-gradient(120deg,var(--sl-midnight),var(--sl-navy),#194982);
+}
+body.sl-support-page .contact-card { border: 1px solid var(--sl-line); }
+body.sl-support-page .contact-card:nth-child(1) .contact-icon,
+body.sl-support-page .contact-card:nth-child(2) .contact-icon,
+body.sl-support-page .contact-card:nth-child(3) .contact-icon { background: var(--sl-blue); }
+body.sl-support-page .btn-contact { display: inline-block; text-decoration: none; }
+body.sl-support-page .btn-contact:hover { color: white; box-shadow: var(--sl-shadow); }
+body.sl-support-page #support-forms { scroll-margin-top: 24px; }
+
+/* Authentication uses the same palette and leaves the Spring Security form intact. */
+body.sl-auth {
+  --primary: var(--sl-blue);
+  --primary-dark: var(--sl-navy);
+  --accent: var(--sl-gold);
+  background: radial-gradient(circle at 15% 20%,#2458a6 0,transparent 33%),
+              radial-gradient(circle at 85% 80%,#15345f 0,transparent 40%),
+              var(--sl-midnight);
+  min-height: 100svh;
+  height: auto;
+  padding: 24px;
+}
+body.sl-auth :is(.login-container,.register-container,.reset-container,.password-reset-container) {
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 24px 70px rgba(0,0,0,.27);
+  width: min(100%, 460px);
+}
+body.sl-auth .register-container { width: min(100%,620px); max-width: 620px; }
+body.sl-auth .sl-auth-card { width: min(100%,480px); background: #fff; border-radius: var(--sl-radius-lg); overflow: hidden; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) { padding: 32px 28px; text-align: center; color: #fff; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) h1 { font-size: clamp(1.5rem,3vw,2rem); line-height: 1.2; font-weight: 750; margin: 8px 0; }
+body.sl-auth :is(.login-header,.register-header,.password-reset-header) p { color: #e0eaf5; margin-bottom: 0; }
+body.sl-auth .password-reset-header { background: linear-gradient(125deg,var(--sl-navy),#194781); }
+body.sl-auth .password-reset-body { padding: 30px; }
+body.sl-auth .sl-auth-mark { color: var(--sl-gold); font-size: 2rem; }
+body.sl-auth .sl-auth-back { display: block; margin-top: 20px; text-align: center; font-weight: 650; color: var(--sl-blue); }
+body.sl-auth .form-control,body.sl-auth .register-container :is(input,select,textarea) { min-height: 44px; }
+body.sl-auth .register-container .two-column { grid-template-columns: minmax(0,1fr); }
+body.sl-auth .register-container .password-field input { padding-right: 4.4rem; }
+body.sl-auth .password-reset-container .password-field input { padding-right: 4.4rem; }
+body.sl-auth :is(.login-header,.register-header,.reset-header) {
+  background: linear-gradient(125deg,var(--sl-navy),#194781);
+}
+body.sl-auth :is(.btn-login,.btn-register,.btn-reset) {
+  background: var(--sl-gold); color: var(--sl-midnight); border: 0;
+}
+body.sl-auth :is(.btn-login,.btn-register,.btn-reset):hover { background: #e5bf76; }
+body.sl-auth .password-field { position: relative; }
+body.sl-auth .password-field .form-control { padding-right: 4.4rem; }
+body.sl-auth .password-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--sl-blue); min-height: 40px;
+  padding: 0 8px; font-size: .8rem; font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  body.sl-reservation { padding-top: 0; }
+  body.sl-reservation .dashboard-header { position: relative; padding: 16px 0; }
+  body.sl-reservation .dashboard-header .col-md-6 + .col-md-6 { margin-top: 12px; }
+  body.sl-reservation .sidebar { margin: 0; }
+  body.sl-reservation .sidebar .position-sticky { padding: 0 !important; }
+  body.sl-reservation .sidebar .nav { flex-direction: row !important; flex-wrap: nowrap; }
+  body.sl-reservation .sidebar .nav-link { display: flex; align-items: center; margin: 0 4px; }
+  body.sl-reservation .main-content { margin-left: 0; }
+  body.sl-reservation .tab-content { margin-top: 16px; }
+  body.sl-staff .layout { display: block; }
+  body.sl-staff .sidebar {
+    position: relative; top: auto; width: 100%; height: auto; max-height: none;
+    padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;
+  }
+  body.sl-staff .sidebar-section { display: flex; gap: 6px; padding: 0; margin: 0; overflow: visible; flex: 0 0 auto; }
+  body.sl-staff .sidebar-label { display: none; }
+  body.sl-staff .sidebar :is(.nav-item,.nav-link-custom) { margin: 0; min-height: 42px; flex: 0 0 auto; }
+  body.sl-staff :is(.main,.main-content) { padding: 22px 16px; }
+  body.sl-staff :is(.metrics-grid,.content-grid,.stats-row) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.sl-staff :is(.metric-card,.panel,.stat-card,.table-panel) { min-width: 0; }
+  body.sl-staff .page-header { flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 600px) {
+  body.sl-auth { padding: 14px; }
+  body.sl-staff .topbar { padding-inline: 12px; gap: 8px; }
+  body.sl-staff .brand-sub, body.sl-staff :is(.sys-status,.sys-pill) { display: none; }
+  body.sl-staff .topbar-right { gap: 6px; }
+  body.sl-staff .sidebar { scrollbar-width: thin; }
+  body.sl-staff :is(.metrics-grid,.content-grid,.stats-row) { grid-template-columns: minmax(0,1fr); }
+  body.sl-staff .page-header > * { min-width: 0; }
+  body.sl-staff .page-header :is(.btn,.btn-primary-fin) { max-width: 100%; }
+  body.sl-shell :is(.table-responsive,.table-container,.table-wrap) { overscroll-behavior-inline: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body.sl-shell *, body.sl-shell *::before, body.sl-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Public discovery cards use catalog data and remain readable without imagery. */
+body.sl-public .sl-home-section { scroll-margin-top: 80px; }
+body.sl-public .sl-home-section .section-header { gap: 20px; flex-wrap: wrap; }
+body.sl-public :is(.sl-destination-grid,.sl-featured-grid,.sl-offer-grid) {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px;
+}
+body.sl-public .sl-destination-card {
+  min-height: 180px; padding: 24px; border-radius: var(--sl-radius-lg);
+  background: linear-gradient(140deg,#0b1f3a,#1c4c82); color: #fff;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  text-decoration: none; box-shadow: var(--sl-shadow);
+}
+body.sl-public .sl-destination-card:hover { color: #fff; transform: translateY(-3px); box-shadow: var(--sl-shadow-hover); }
+body.sl-public .sl-destination-icon { color: var(--sl-gold); font-size: 1.25rem; }
+body.sl-public .sl-destination-name { font-size: 1.3rem; line-height: 1.25; font-weight: 750; overflow-wrap: anywhere; }
+body.sl-public .sl-destination-action { margin-top: auto; font-size: .86rem; color: #f6d590; }
+body.sl-public .sl-featured-grid .flight-card, body.sl-public .sl-offer-grid .deal-card { min-width: 0; }
+body.sl-public .sl-featured-grid .flight-card-foot { gap: 12px; flex-wrap: wrap; }
+body.sl-public .sl-featured-grid .route-code { max-width: 9rem; overflow-wrap: anywhere; }
+body.sl-public .sl-featured-grid .route-duration { text-align: center; }
+body.sl-public .sl-empty-state { padding: 32px; background: #fff; color: var(--sl-muted); border: 1px dashed var(--sl-border); border-radius: var(--sl-radius-lg); }
+body.sl-public .sl-empty-state-dark { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.25); }
+body.sl-public .sl-offer-grid .promo-code-box { overflow-wrap: anywhere; }
+body.sl-public .sl-offer-grid .deal-card { display: flex; flex-direction: column; }
+body.sl-public .sl-offer-grid .deal-body { flex: 1; display: flex; flex-direction: column; align-items: center; }
+body.sl-public .sl-offer-grid .btn-deal { margin-top: auto; }
+body.sl-public .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+body.sl-public .search-header { margin-bottom: 30px; }
+body.sl-public .flight-result-card { border: 1px solid var(--sl-border); }
+body.sl-public .flight-result-card .location h3 { overflow-wrap: anywhere; font-size: clamp(1.2rem,3vw,2rem); }
+@media(max-width: 900px) {
+  body.sl-public :is(.sl-destination-grid,.sl-featured-grid,.sl-offer-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.sl-public .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 600px) {
+  body.sl-public :is(.sl-destination-grid,.sl-featured-grid,.sl-offer-grid),body.sl-public .footer-grid { grid-template-columns: minmax(0,1fr); }
+  body.sl-public .sl-home-section .section-header { align-items: flex-start; flex-direction: column; }
+  body.sl-public .flight-result-card,body.sl-public .search-form-section { padding: 20px; }
+  body.sl-public .search-header { padding: 32px 0; }
+  body.sl-public .search-header h1 { font-size: 1.7rem; }
+  body.sl-public .flight-arrow { flex-basis: auto; transform: rotate(90deg); }
+}

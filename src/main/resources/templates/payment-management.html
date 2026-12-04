@@ -44,12 +44,13 @@
             .payment-management-actions .btn { flex: 1 1 130px; white-space: normal; }
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body>
+<body class="sl-shell sl-staff">
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="/dashboard/finance">
             <i class="fas fa-plane-departure"></i> Skylink Airlines
         </a>
         <div class="navbar-nav ms-auto">
@@ -61,8 +62,8 @@
                     <span>Finance User</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="/dashboard/it-system-engineer/finance"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
-                    <li><a class="dropdown-item" href="/dashboard/it-system-engineer/finance/all-payments"><i class="fas fa-credit-card me-2"></i>Payments</a></li>
+                    <li><a class="dropdown-item" href="/dashboard/finance"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                    <li><a class="dropdown-item" href="/api/payment/manage"><i class="fas fa-credit-card me-2"></i>Payments</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="/api/auth/logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                 </ul>
@@ -81,12 +82,12 @@
             <h5 class="mb-3">Finance Panel</h5>
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
-                    <a href="/dashboard/it-system-engineer/finance" class="nav-link">
+                    <a href="/dashboard/finance" class="nav-link">
                         <i class="fas fa-tachometer-alt me-2"></i>Dashboard
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="/dashboard/it-system-engineer/finance/all-payments" class="nav-link active">
+                    <a href="/api/payment/manage" class="nav-link active">
                         <i class="fas fa-credit-card me-2"></i>Payments
                     </a>
                 </li>
@@ -100,9 +101,6 @@
                 <div class="d-flex gap-2 payment-management-actions">
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createPaymentModal">
                         <i class="fas fa-plus me-2"></i>Create New Payment
-                    </button>
-                    <button class="btn btn-outline-primary">
-                        <i class="fas fa-download me-2"></i>Export Payments
                     </button>
                 </div>
             </div>
@@ -172,7 +170,7 @@
                                     <p><strong>Transaction Date:</strong> <span th:text="${#dates.format(payment.paymentDate, 'yyyy-MM-dd HH:mm:ss')}"></span></p>
                                 </div>
                                 <div class="modal-footer">
-                                    <form th:action="@{/dashboard/it-system-engineer/finance/booking/refund-payment/{paymentId}(paymentId=${payment.id})}" method="post" class="me-auto" th:if="${payment.status == 'COMPLETED'}">
+                                    <form th:action="@{/api/payment/refund}" method="post" class="me-auto" th:if="${payment.status == 'COMPLETED'}">
                                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                                         <input type="hidden" name="paymentId" th:value="${payment.id}" />
                                         <button type="submit" class="btn btn-warning" onclick="return confirm('Are you sure you want to refund this payment?');">
@@ -193,7 +191,7 @@
                                     <h5 class="modal-title">Update Payment #<span th:text="${payment.id}"></span></h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                 </div>
-                                <form th:action="@{/dashboard/it-system-engineer/finance/payment/update/{id}(id=${payment.id})}" method="post">
+                                <form th:action="@{/api/payment/update/{id}(id=${payment.id})}" method="post">
                                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                                     <div class="modal-body">
                                         <div class="mb-3">
@@ -242,7 +240,7 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                    <form th:action="@{/dashboard/it-system-engineer/finance/payment/delete/{paymentId}(paymentId=${payment.id})}" method="post" style="display: inline;">
+                                    <form th:action="@{/api/payment/delete/{paymentId}(paymentId=${payment.id})}" method="post" style="display: inline;">
                                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                                         <button type="submit" class="btn btn-danger">
                                             <i class="fas fa-trash me-1"></i>Delete
@@ -270,7 +268,7 @@
                             <h5 class="modal-title">Create New Payment</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
-                        <form th:action="@{/dashboard/it-system-engineer/finance/payment/create}" method="post">
+                        <form th:action="@{/api/payment/create}" method="post">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                             <div class="modal-body">
                                 <div class="mb-3">

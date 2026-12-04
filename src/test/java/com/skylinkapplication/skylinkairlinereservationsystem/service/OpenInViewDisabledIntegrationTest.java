@@ -18,6 +18,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.MediaType;
 
 import java.util.Date;
 import java.util.List;
@@ -30,6 +31,8 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -107,6 +110,98 @@ class OpenInViewDisabledIntegrationTest {
         passenger.setDateOfBirth(new Date(0));
         passenger.setCountry("Sri Lanka");
         passengerRepository.save(passenger);
+    }
+
+    @Test
+    void itDashboardShowsActualBookingStatusWithoutFabricatedSystemActivity() throws Exception {
+        mockMvc.perform(get("/dashboard/it-system-engineer/dashboard")
+                        .with(user("system_staff").roles("IT_SYSTEM_ENGINEER")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin-dashboard"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("PENDING")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("No threats detected"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Database backup completed"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("ALL SYSTEMS OPERATIONAL"))));
+    }
+
+    @Test
+    void authenticationAndTravelerPagesRenderRealControlsAndLkrAmounts() throws Exception {
+        mockMvc.perform(get("/api/auth/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-password-toggle=\"password\"")));
+        mockMvc.perform(get("/api/auth/register"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"role\" value=\"FREQUENT_TRAVELER\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Reservation Manager</option>"))));
+        mockMvc.perform(get("/api/auth/password-reset")
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"currentPassword\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Resetting..."))));
+        mockMvc.perform(get("/api/user/profile")
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("price-amount\">Rs.")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Save Preferences"))));
+    }
+
+    @Test
+    void publicRegistrationCannotAssignStaffRoleAndPasswordChangeRequiresCurrentSecret() throws Exception {
+        mockMvc.perform(post("/api/auth/register").with(csrf())
+                        .param("username", "new_traveler")
+                        .param("email", "new_traveler@example.test")
+                        .param("password", "SafeTraveler123!")
+                        .param("phonenumber", "0771234567")
+                        .param("address", "Colombo")
+                        .param("role", "IT_SYSTEM_ENGINEER"))
+                .andExpect(status().is3xxRedirection());
+        assertThat(userRepository.findByUsername("new_traveler")).isPresent()
+                .get().extracting(User::getRole).isEqualTo(Role.FREQUENT_TRAVELER);
+
+        mockMvc.perform(post("/api/auth/register/api").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"api_traveler\",\"email\":\"api_traveler@example.test\",\"password\":\"SafeTraveler123!\",\"phonenumber\":\"0771234567\",\"address\":\"Colombo\",\"role\":\"FINANCE_EXECUTIVE\"}"))
+                .andExpect(status().isOk());
+        assertThat(userRepository.findByUsername("api_traveler")).isPresent()
+                .get().extracting(User::getRole).isEqualTo(Role.FREQUENT_TRAVELER);
+
+        mockMvc.perform(get("/api/auth/password-reset"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/api/auth/login"));
+        mockMvc.perform(post("/api/auth/password-reset").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .param("currentPassword", "wrong-password")
+                        .param("newPassword", "ChangedPassword123!"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Current password is incorrect")));
+        assertThat(passwordEncoder.matches("isolated-test-password",
+                userRepository.findByUsername("osiv_traveler").orElseThrow().getPassword())).isTrue();
+
+        mockMvc.perform(post("/api/auth/password-reset").with(csrf())
+                        .with(user("osiv_traveler").roles("FREQUENT_TRAVELER"))
+                        .param("currentPassword", "isolated-test-password")
+                        .param("newPassword", "ChangedPassword123!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"));
+        assertThat(passwordEncoder.matches("ChangedPassword123!",
+                userRepository.findByUsername("osiv_traveler").orElseThrow().getPassword())).isTrue();
+    }
+
+    @Test
+    void publicDiscoveryPagesRenderCatalogDataWithoutInventedOffers() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("index"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("OSIV-101")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Colombo")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("SUMMER30"))));
+
+        mockMvc.perform(get("/api/flight/all"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("flights"))
+                .andExpect(model().attributeExists("origins", "destinations"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Singapore")));
     }
 
     @Test

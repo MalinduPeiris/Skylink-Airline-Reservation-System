@@ -12,8 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/traveler-payment.css}" href="/css/traveler-payment.css">
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body class="traveler-payment-page">
+<body class="sl-shell sl-booking traveler-payment-page">
 <nav class="navbar navbar-dark navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand" href="/"><i class="fas fa-paper-plane me-2"></i>SKY<span>LINK</span></a>
@@ -180,7 +181,7 @@
             <i class="fas fa-arrow-left me-1"></i> Back to My Bookings
         </a>
     </div>
-    <div class="container">© 2025 Skylink Airlines. All rights reserved.</div>
+    <div class="container">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Skylink Airlines. All rights reserved.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

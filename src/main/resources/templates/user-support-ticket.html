@@ -536,9 +536,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
 
-<body>
+<body class="sl-shell sl-traveler sl-support-page">
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container-lg">
@@ -573,7 +574,7 @@
 <div class="hero-section">
     <div class="hero-content">
         <h1>How Can We Help You?</h1>
-        <p>Our dedicated support team is here to assist you 24/7 with any questions or concerns</p>
+        <p>Send a support request or share feedback about your Skylink journey.</p>
     </div>
 </div>
 
@@ -581,48 +582,30 @@
 <div class="contact-section">
     <div class="contact-grid">
         <div class="contact-card">
-            <div class="contact-icon">
-                <i class="fas fa-phone"></i>
-            </div>
-            <h3>Call Us</h3>
-            <p>Speak directly with our customer service representatives</p>
-            <div class="contact-info">+1 (800) 123-4567</div>
-            <div class="availability">
-                <div class="status-dot"></div>
-                <span>Available 24/7</span>
-            </div>
+            <div class="contact-icon"><i class="fas fa-ticket-alt" aria-hidden="true"></i></div>
+            <h3>Support ticket</h3>
+            <p>Describe your travel issue so our support team can review it.</p>
+            <a class="btn-contact" href="#support-forms" onclick="switchFormTab(0)">Open ticket form</a>
         </div>
 
         <div class="contact-card">
-            <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-            </div>
-            <h3>Email Support</h3>
-            <p>Send us a detailed message and we'll respond promptly</p>
-            <div class="contact-info">support@skylink.com</div>
-            <div class="availability">
-                <i class="fas fa-clock"></i>
-                <span>Response within 24 hours</span>
-            </div>
+            <div class="contact-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
+            <h3>Share feedback</h3>
+            <p>Tell the team about your experience or suggest an improvement.</p>
+            <a class="btn-contact" href="#support-forms" onclick="switchFormTab(1)">Open feedback form</a>
         </div>
 
         <div class="contact-card">
-            <div class="contact-icon">
-                <i class="fas fa-comments"></i>
-            </div>
-            <h3>Live Chat</h3>
-            <p>Get instant help from our support agents online</p>
-            <button class="btn-contact">Start Chat Now</button>
-            <div class="availability" style="margin-top: 15px;">
-                <div class="status-dot"></div>
-                <span>Online Now</span>
-            </div>
+            <div class="contact-icon"><i class="fas fa-suitcase-rolling" aria-hidden="true"></i></div>
+            <h3>My bookings</h3>
+            <p>Check your current booking and payment status before travel.</p>
+            <a class="btn-contact" href="/api/user/profile">View bookings</a>
         </div>
     </div>
 </div>
 
 <!-- Form Section -->
-<div class="form-section">
+<div class="form-section" id="support-forms">
     <!-- Success/Error Messages -->
     <div th:if="${success}" class="alert-message alert-success">
         <i class="fas fa-check-circle" style="font-size: 20px;"></i>
@@ -737,41 +720,6 @@
                         <i class="fas fa-heart me-2"></i>Submit Feedback
                     </button>
                 </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Resources Section -->
-<div class="container-lg">
-    <div class="resources-section">
-        <h2 class="resources-title">Helpful Resources</h2>
-        <div class="resources-grid">
-            <div class="resource-card">
-                <div class="resource-icon">
-                    <i class="fas fa-file-alt"></i>
-                </div>
-                <h4>Travel Policies</h4>
-                <p>Review our baggage, cancellation, and travel policies to ensure a smooth journey</p>
-                <button class="btn-resource">View Policies</button>
-            </div>
-
-            <div class="resource-card">
-                <div class="resource-icon">
-                    <i class="fas fa-plane"></i>
-                </div>
-                <h4>Flight Status</h4>
-                <p>Check real-time flight status, delays, and gate information for your upcoming trips</p>
-                <button class="btn-resource">Check Status</button>
-            </div>
-
-            <div class="resource-card">
-                <div class="resource-icon">
-                    <i class="fas fa-user-circle"></i>
-                </div>
-                <h4>Manage Account</h4>
-                <p>Update your profile, view bookings, and manage your travel preferences easily</p>
-                <button class="btn-resource" onclick="window.location.href='/api/user/profile'">My Account</button>
             </div>
         </div>
     </div>

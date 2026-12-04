@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -100,15 +101,9 @@ public class AuthController {
             user.setPhonenumber(userDTO.getPhonenumber());
             user.setAddress(userDTO.getAddress());
 
-            try {
-                user.setRole(Role.valueOf(userDTO.getRole()));
-            } catch (IllegalArgumentException e) {
-                logger.error("Invalid role provided: {}", userDTO.getRole());
-                registrationManager.trackRegistrationAttempt(identifier, false);
-                model.addAttribute("error", "Invalid role selected");
-                model.addAttribute("userDTO", userDTO);
-                return "register";
-            }
+            // Public self-registration can only create traveler accounts. Staff roles
+            // are assigned through the existing protected user-management route.
+            user.setRole(Role.FREQUENT_TRAVELER);
 
             // STEP 4: Validate using singleton manager
             UserRegistrationManager.RegistrationValidationResult validationResult =
@@ -136,8 +131,7 @@ public class AuthController {
             logger.info("User registered successfully: {}", createdUser.getUsername());
 
             // STEP 7: Generate confirmation token (optional - for email verification)
-            String confirmationToken = registrationManager.generateConfirmationToken(createdUser.getUsername());
-            logger.info("Confirmation token generated: {}", confirmationToken);
+            registrationManager.generateConfirmationToken(createdUser.getUsername());
 
             // STEP 8: Send notification
             NotificationService.getInstance().addNotification(
@@ -203,7 +197,7 @@ public class AuthController {
             user.setPassword(userDTO.getPassword());
             user.setPhonenumber(userDTO.getPhonenumber());
             user.setAddress(userDTO.getAddress());
-            user.setRole(Role.valueOf(userDTO.getRole()));
+            user.setRole(Role.FREQUENT_TRAVELER);
 
             // Validate using singleton
             UserRegistrationManager.RegistrationValidationResult validationResult =
@@ -238,32 +232,27 @@ public class AuthController {
     }
 
     @PostMapping("/password-reset")
-    public String resetPassword(@RequestParam(name = "email") String email,
+    public String resetPassword(@RequestParam(name = "currentPassword") String currentPassword,
                                 @RequestParam(name = "newPassword") String newPassword,
+                                Authentication authentication,
                                 Model model,
                                 RedirectAttributes redirectAttributes) {
         try {
-            if (email == null || email.isEmpty() || newPassword == null || newPassword.isEmpty()) {
-                logger.warn("Invalid input for password reset: email or password is empty");
-                model.addAttribute("error", "Email and password are required.");
-                return "password-reset";
-            }
-
-            authService.resetPassword(email, newPassword);
+            authService.changePassword(authentication.getName(), currentPassword, newPassword);
 
             // Log to audit
             AuditLogger.getInstance().logAction(
-                    email,
-                    "PASSWORD_RESET",
+                    authentication.getName(),
+                    "PASSWORD_CHANGE",
                     "User Account",
-                    "Password reset successful"
+                    "Password changed successfully"
             );
 
-            logger.info("Password reset successful for email: {}", email);
-            redirectAttributes.addFlashAttribute("success", "Password reset successfully. Please log in.");
-            return "redirect:/api/auth/login";
+            logger.info("Password changed for authenticated user");
+            redirectAttributes.addFlashAttribute("success", "Password changed successfully.");
+            return "redirect:/";
         } catch (RuntimeException e) {
-            logger.error("Password reset failed for email: {}", email, e);
+            logger.warn("Authenticated password change failed");
             model.addAttribute("error", e.getMessage());
             return "password-reset";
         }

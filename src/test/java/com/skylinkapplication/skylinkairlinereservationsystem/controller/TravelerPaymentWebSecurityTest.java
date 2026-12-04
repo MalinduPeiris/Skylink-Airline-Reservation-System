@@ -75,6 +75,13 @@ class TravelerPaymentWebSecurityTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Payment #")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Amount:</strong> Rs.")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Amount (Rs.)")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("action=\"/api/payment/create\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("action=\"/api/payment/update/7\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("action=\"/api/payment/delete/7\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Export Payments"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("/dashboard/it-system-engineer/finance"))))
                 .andExpect(content().string(org.hamcrest.Matchers.not(
                         org.hamcrest.Matchers.containsString("Amount ($)"))));
     }
@@ -120,5 +127,45 @@ class TravelerPaymentWebSecurityTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Booking status</h1>")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(
                         org.hamcrest.Matchers.containsString("submission-flight-mark"))));
+    }
+
+    @Test
+    @WithMockUser(username = "traveler", roles = "FREQUENT_TRAVELER")
+    void pendingSubmissionWithoutEmbeddedPaymentStillShowsSubmissionStatus() throws Exception {
+        BookingDTO booking = new BookingDTO();
+        booking.setId(32L);
+        booking.setStatus("PENDING");
+
+        mvc.perform(get("/api/payment/confirmation")
+                        .flashAttr("booking", booking)
+                        .flashAttr("submissionAnimation", true)
+                        .flashAttr("transactionId", "TXN-PENDING"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("submission-flight-mark")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Payment submitted!</h1>")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Pending finance review")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("TXN-PENDING")));
+    }
+
+    @Test
+    @WithMockUser(username = "traveler", roles = "FREQUENT_TRAVELER")
+    void completedStatusNeverDisplaysPendingSubmissionAnimation() throws Exception {
+        BookingDTO booking = new BookingDTO();
+        booking.setId(31L);
+        booking.setStatus("CONFIRMED");
+        PaymentDTO payment = new PaymentDTO();
+        payment.setStatus("COMPLETED");
+        booking.setPayment(payment);
+
+        mvc.perform(get("/api/payment/confirmation")
+                        .flashAttr("booking", booking)
+                        .flashAttr("submissionAnimation", true))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Booking status</h1>")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("COMPLETED")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("submission-flight-mark"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Pending finance review"))));
     }
 }

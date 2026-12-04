@@ -660,8 +660,9 @@
       }
     }
   </style>
+    <link rel="stylesheet" th:href="@{/css/skylink-ui.css}" href="/css/skylink-ui.css">
 </head>
-<body>
+<body class="sl-shell sl-traveler">
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
   <div class="container-lg">
@@ -697,7 +698,7 @@
 <div class="hero-section">
   <div class="hero-content">
     <h1>Welcome Back</h1>
-    <p>Manage your bookings, view your travel history, and update your preferences</p>
+    <p>Manage your bookings, view your travel history, and update your account.</p>
   </div>
 </div>
 
@@ -806,7 +807,7 @@
                   </div>
                 </div>
                 <div class="flight-price">
-                  <div class="price-amount">$<span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
+                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
                   <span class="days-badge" th:if="${booking.status != 'CANCELLED' and booking.daysLeft != null}" th:text="${booking.daysLeft + ' days left'}">5 days left</span>
                 </div>
               </div>
@@ -842,11 +843,11 @@
                     <i class="fas fa-times-circle me-1"></i> Cancel Flight
                   </button>
                 </form>
-                <button th:if="${booking.status == 'CANCELLED'}"
-                        class="btn-flight-action btn-refund"
-                        onclick="alert('Refund request submitted. Our team will contact you within 24 hours.')">
-                  <i class="fas fa-money-bill-wave me-1"></i> Request Refund
-                </button>
+                <a th:if="${booking.status == 'CANCELLED'}"
+                   th:href="@{/api/user/support/tickets(userId=${session.userId})}"
+                   class="btn-flight-action btn-refund">
+                  <i class="fas fa-headset me-1"></i> Ask support about refunds
+                </a>
               </div>
             </div>
           </div>
@@ -863,7 +864,7 @@
                   </div>
                 </div>
                 <div class="flight-price">
-                  <div class="price-amount">$<span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
+                  <div class="price-amount">Rs. <span th:text="${#numbers.formatDecimal(booking.totalPrice, 1, 2)}">150000</span></div>
                 </div>
               </div>
 
@@ -894,74 +895,7 @@
             </div>
           </div>
 
-          <!-- Preferences Tab -->
-          <div class="tab-pane">
-            <div class="alert" style="background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%); color: #0c5460; border-left: 5px solid #17a2b8;">
-              <i class="fas fa-info-circle me-2"></i>
-              <strong>Personalize Your Experience</strong><br>
-              Set your travel preferences to make booking faster and more convenient
-            </div>
 
-            <form id="preferencesForm">
-              <div class="row mb-4">
-                <div class="col-md-6">
-                  <label class="form-label"><i class="fas fa-chair me-2"></i>Preferred Cabin Class</label>
-                  <select class="form-select">
-                    <option value="ECONOMY">Economy</option>
-                    <option value="BUSINESS" selected>Business</option>
-                    <option value="FIRST">First Class</option>
-                  </select>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label"><i class="fas fa-couch me-2"></i>Seat Preference</label>
-                  <select class="form-select">
-                    <option value="WINDOW">Window</option>
-                    <option value="AISLE" selected>Aisle</option>
-                    <option value="MIDDLE">Middle</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label"><i class="fas fa-utensils me-2"></i>Meal Preference</label>
-                <select class="form-select">
-                  <option value="STANDARD">Standard</option>
-                  <option value="VEGETARIAN">Vegetarian</option>
-                  <option value="VEGAN">Vegan</option>
-                  <option value="GLUTEN_FREE">Gluten-Free</option>
-                  <option value="KOSHER">Kosher</option>
-                  <option value="HALAL">Halal</option>
-                </select>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label"><i class="fas fa-comment-alt me-2"></i>Special Requests</label>
-                <textarea class="form-control" rows="4" placeholder="E.g., wheelchair assistance, extra legroom, traveling with infant, etc."></textarea>
-              </div>
-
-              <div class="mb-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="newsletter" checked>
-                  <label class="form-check-label" for="newsletter">
-                    <i class="fas fa-envelope me-2"></i>Receive exclusive offers and promotional deals via email
-                  </label>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="smsNotifications">
-                  <label class="form-check-label" for="smsNotifications">
-                    <i class="fas fa-sms me-2"></i>Receive SMS notifications for flight updates and reminders
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" class="btn-update-profile">
-                <i class="fas fa-save me-2"></i>Save Preferences
-              </button>
-            </form>
-          </div>
         </div>
       </div>
     </div>
@@ -1041,8 +975,7 @@
           <li>Your complete profile information</li>
           <li>All booking history and records</li>
           <li>Active flight bookings and reservations</li>
-          <li>Saved travel preferences and settings</li>
-          <li>Loyalty points and rewards</li>
+          <li>Account settings</li>
         </ul>
         <p class="text-danger"><strong>Warning:</strong> This action is irreversible!</p>
       </div>
@@ -1218,12 +1151,6 @@
         `;
       });
   }
-
-  // Handle preferences form
-  document.getElementById('preferencesForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    alert('Preferences saved successfully! This feature will be fully implemented soon.');
-  });
 
   // Auto-dismiss alerts
   setTimeout(function() {
